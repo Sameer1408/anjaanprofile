@@ -1,0 +1,331 @@
+/* Dashboard Container */
+.artist-dashboard {
+    padding: 40px;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.dashboard-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #111;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    background: white;
+    padding: 5px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.tabs button {
+    border: none;
+    background: transparent;
+    padding: 8px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #666;
+    transition: 0.3s;
+}
+
+.tabs button.active {
+    background: #111;
+    color: white;
+    font-weight: 500;
+}
+
+/* Table Styles */
+.table-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.offers-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.offers-table thead {
+    background: #f1f1f1;
+}
+
+.offers-table th {
+    text-align: left;
+    padding: 15px 20px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #555;
+    font-weight: 600;
+}
+
+.offers-table td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.offers-table tr:last-child td {
+    border-bottom: none;
+}
+
+.item-cell {
+    min-width: 250px;
+}
+
+.item-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.item-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    object-fit: cover;
+    background: #eee;
+}
+
+.series-thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    color: #666;
+    border: 1px solid #ddd;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    background: #f9f9f9;
+}
+
+.item-title {
+    font-weight: 500;
+}
+
+/* Badges */
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-single {
+    background: #e3f2fd;
+    color: #0d47a1;
+}
+
+.badge-series {
+    background: #f3e5f5;
+    color: #7b1fa2;
+}
+
+/* Buyer Info */
+.buyer-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.buyer-name {
+    font-weight: 500;
+}
+
+.buyer-email {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.price-cell {
+    font-weight: 600;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.status-pending { background: #fff3cd; color: #856404; }
+.status-countered { background: #d4edda; color: #155724; }
+.status-accepted { background: #cce5ff; color: #004085; }
+.status-rejected { background: #f8d7da; color: #721c24; }
+
+/* Actions */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+    color: #555;
+}
+
+.btn-history:hover {
+    background: #111;
+    color: white;
+    border-color: #111;
+}
+
+.btn-accept {
+    color: #28a745;
+    border-color: #28a745;
+}
+
+.btn-accept:hover {
+    background: #28a745;
+    color: white;
+}
+
+/* --- MODAL --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    width: 500px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    animation: slideUp 0.3s ease;
+}
+
+.modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 { margin: 0; font-size: 1.1rem; }
+.modal-header button { background: none; border: none; font-size: 1.2rem; cursor: pointer; }
+
+.modal-body {
+    padding: 20px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+/* Chat History Style */
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.history-item {
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    max-width: 80%;
+}
+
+.buyer-side {
+    align-self: flex-start;
+    background: #f1f1f1;
+}
+
+.artist-side {
+    align-self: flex-end;
+    background: #e3f2fd;
+    text-align: right;
+}
+
+.history-meta {
+    font-size: 0.75rem;
+    color: #666;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.history-price {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+/* Counter Form */
+.counter-form {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.counter-form h4 { font-size: 0.95rem; margin-bottom: 10px; }
+
+.form-row {
+    display: flex;
+    gap: 10px;
+}
+
+.form-row input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+.form-row input[type="number"] { width: 120px; }
+.form-row input[type="text"] { flex: 1; }
+
+.btn-send-counter {
+    background: #111;
+    color: white;
+    border: none;
+    padding: 0 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.order-complete-tick {
+    color: #28a745; /* Green */
+    font-size: 1.5rem;
+    margin-left: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.status-ordered { background: #d1e7dd; color: #0f5132; }

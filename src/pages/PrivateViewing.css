@@ -1,0 +1,608 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500&display=swap');
+
+:root {
+    --pv-bg-light: #fcfbf9;
+    --pv-text-dark: #111111;
+    --pv-text-muted: #555555;
+    --pv-accent-green: #0a1f10; 
+    --pv-accent-gold: #c4a36e;
+    
+    --pv-font-heading: 'Playfair Display', serif;
+    --pv-font-body: 'Inter', sans-serif;
+}
+
+/* Master Wrapper to isolate all styles */
+.pv-exhibition-wrapper {
+    background-color: var(--pv-bg-light);
+    color: var(--pv-text-dark);
+    font-family: var(--pv-font-body);
+    -webkit-font-smoothing: antialiased;
+    width: 100%;
+}
+
+.pv-exhibition-wrapper * {
+    box-sizing: border-box;
+}
+
+.pv-dossier-container {
+    width: 100%;
+    overflow-x: clip; 
+}
+
+/* --- NAVIGATION --- */
+.pv-dossier-nav {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 25px 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    color: #ffffff;
+}
+
+.pv-nav-brand {
+    font-family: var(--pv-font-heading);
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.pv-nav-status {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.8;
+}
+
+/* --- HERO & VIDEO --- */
+.pv-dossier-hero {
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: var(--pv-accent-green);
+    overflow: hidden;
+}
+
+.pv-hero-video-wrapper {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+}
+
+.pv-hero-video-iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150vw;
+    height: 150vh;
+    transform: translate(-50%, -50%);
+    pointer-events: none; 
+    border: none;
+}
+
+.pv-video-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.468);
+    z-index: 1;
+}
+
+.pv-hero-text-content {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.pv-hero-subtitle {
+    display: block;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: white;
+}
+
+.pv-exhibition-wrapper h1.pv-hero-title {
+    font-family: var(--pv-font-heading);
+    font-size: 5.5rem;
+    letter-spacing: 12px;
+    font-weight: 400;
+    margin-top: 0;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.pv-hero-descriptor {
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
+
+.pv-scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffffff;
+    cursor: pointer;
+    z-index: 10;
+    opacity: 0.6;
+    animation: pvSubtleBounce 2.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+    transition: opacity 0.3s ease;
+}
+
+.pv-scroll-indicator:hover {
+    opacity: 1;
+}
+
+@keyframes pvSubtleBounce {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 12px); }
+}
+
+/* --- TYPOGRAPHY UTILS --- */
+.pv-section-label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--pv-text-muted);
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    width: fit-content;
+}
+
+.pv-exhibition-wrapper h2 {
+    font-family: var(--pv-font-heading);
+    font-size: 3.5rem;
+    font-weight: 400;
+    margin-top: 0;
+    margin-bottom: 30px;
+    line-height: 1.1;
+}
+
+/* --- SECTIONS (CONCEPT & ARTIST) --- */
+.pv-dossier-concept, .pv-dossier-artist {
+    padding: 120px 5vw;
+}
+
+.pv-concept-grid, .pv-artist-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.pv-concept-text p, .pv-artist-bio p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--pv-text-muted);
+    font-weight: 300;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.pv-artist-photo img, .pv-concept-image img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.pv-artist-photo img {
+    filter: grayscale(10%);
+}
+
+.pv-concept-image {
+    display: flex;
+    justify-content: center;    
+}
+
+.pv-concept-image img {
+    width: 90%;
+    filter: none;
+}
+
+
+/* =========================================
+   GALLERY SECTION (PERFECTLY ALIGNED)
+   ========================================= */
+.pv-dossier-gallery {
+    padding: 120px 5vw;
+    background-color: #ffffff;
+}
+
+.pv-gallery-header {
+    max-width: 1200px;
+    margin: 0 auto 80px auto;
+    text-align: center;
+}
+
+.pv-gallery-header .pv-section-label {
+    margin: 20px auto 20px auto;
+}
+
+.pv-gallery-list {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 140px;
+}
+
+/* Main Grid Item Alignment */
+.pv-gallery-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+}
+
+/* Reverse Grid Ordering (Clean, without RTL text breakage) */
+.pv-gallery-item.pv-reverse .pv-item-image {
+    order: 2;
+}
+
+.pv-gallery-item.pv-reverse .pv-item-details {
+    order: 1;
+}
+
+/* Image Wrapper with true Crossfade and Centering */
+.pv-item-image {
+    position: sticky;
+    top: 100px;
+    width: 100%;
+    box-shadow: none;
+    overflow: hidden;
+    border-radius: 0;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Anchors the images to the top edge */
+}
+
+.pv-item-image .pv-base-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+}
+
+/* UPDATED: Height is now auto so it matches 100% width scaling perfectly */
+.pv-item-image .pv-hover-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto; 
+    object-fit: contain;
+    z-index: 1;
+    opacity: 0;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+}
+
+.pv-item-image:hover .pv-base-img {
+    transform: scale(1.008); 
+    opacity: 0; 
+}
+
+.pv-item-image:hover .pv-hover-img {
+    transform: scale(1.008); 
+    opacity: 1; 
+}
+
+/* Details Column */
+.pv-item-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 10px;
+}
+
+.pv-exhibition-wrapper .pv-item-details h3 {
+    font-family: var(--pv-font-heading);
+    font-size: 2.6rem;
+    font-weight: 400;
+    margin-top: 0;
+    margin-bottom: 15px;
+    line-height: 1.15;
+}
+
+.pv-item-specs {
+    font-size: 0.85rem;
+    color: var(--pv-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pv-spec-dot {
+    color: var(--pv-accent-gold);
+}
+
+/* --- HTML STORY RENDERER & READ MORE LOGIC --- */
+.pv-story-container {
+    margin-bottom: 30px;
+}
+
+.pv-html-content {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--pv-text-muted);
+    font-weight: 300;
+    transition: all 0.4s ease;
+}
+
+/* JSON HTML Formatting */
+.pv-html-content h1 {
+    font-size: 1.3rem;
+    font-family: var(--pv-font-heading);
+    color: var(--pv-text-dark);
+    margin: 0 0 10px 0;
+    font-weight: 400;
+}
+
+.pv-html-content h2 {
+    font-size: 1rem;
+    font-family: var(--pv-font-body);
+    color: var(--pv-text-dark);
+    margin: 20px 0 8px 0;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.pv-html-content b, .pv-html-content strong {
+    color: var(--pv-text-dark);
+    font-weight: 500;
+}
+
+.pv-html-content hr {
+    border: 0;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    margin: 20px 0;
+}
+
+/* Line Clamping for the Collapsed State */
+.pv-html-content.pv-collapsed {
+    display: -webkit-box;
+    -webkit-line-clamp: 4; 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Expanded State */
+.pv-html-content.pv-expanded {
+    display: block;
+}
+
+.pv-read-more-btn {
+    background: transparent;
+    border: none;
+    color: var(--pv-accent-gold);
+    font-family: var(--pv-font-body);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 500;
+    padding: 0;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+    display: inline-block;
+}
+
+.pv-read-more-btn:hover {
+    opacity: 0.6;
+}
+
+/* --- BUTTONS --- */
+.pv-btn-inquire {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 8px 0;
+    background: transparent;
+    color: var(--pv-text-dark);
+    border: none;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.35);
+    text-decoration: none;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    transition: opacity 0.3s ease, border-color 0.3s ease;
+}
+
+.pv-btn-inquire:hover {
+    background: transparent;
+    color: var(--pv-text-dark);
+    border-color: var(--pv-text-dark);
+    opacity: 0.55;
+}
+
+/* --- FOOTER --- */
+.pv-dossier-footer {
+    background-color: var(--pv-accent-green);
+    color: #ffffff;
+    padding: 100px 5vw 40px 5vw;
+    text-align: center;
+}
+
+.pv-footer-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.pv-exhibition-wrapper .pv-footer-content h2 {
+    color: var(--pv-accent-gold);
+}
+
+.pv-footer-content p {
+    font-weight: 300;
+    line-height: 1.8;
+    margin-top: 0;
+    margin-bottom: 40px;
+    opacity: 0.8;
+}
+
+.pv-footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 80px;
+}
+
+.pv-footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-family: var(--pv-font-heading);
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    transition: opacity 0.3s;
+}
+
+.pv-footer-links a:hover {
+    opacity: 0.6;
+}
+
+.pv-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.5;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 40px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+@media (max-width: 900px) {
+    .pv-dossier-nav {
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px 5vw;
+    }
+
+    .pv-hero-video-iframe {
+        width: 450vw !important; 
+        height: 150vh !important;
+        max-width: none;
+    }
+
+    /* DRASCTICALLY REDUCED FONTS FOR TABLET/LARGE PHONES */
+    .pv-exhibition-wrapper h1.pv-hero-title { 
+        font-size: 2.2rem; 
+        letter-spacing: 4px;
+    }
+    .pv-exhibition-wrapper h2 { 
+        font-size: 1.8rem; 
+        margin-bottom: 20px;
+    }
+    .pv-exhibition-wrapper .pv-item-details h3 {
+        font-size: 1.6rem;
+    }
+    .pv-hero-subtitle {
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+    }
+    .pv-hero-descriptor {
+        font-size: 0.9rem;
+    }
+    
+    .pv-dossier-concept, .pv-dossier-artist, .pv-dossier-gallery {
+        padding: 80px 5vw;
+    }
+
+    .pv-concept-grid, .pv-artist-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .pv-concept-image, .pv-artist-photo { grid-row: 1; }
+    .pv-concept-text, .pv-artist-bio { grid-row: 2; text-align: center; }
+    
+    .pv-concept-image img { width: 100%; }
+    .pv-section-label { margin: 0 auto 20px auto; }
+    
+    .pv-artist-quote { 
+        text-align: left; 
+        font-size: 1.15rem !important; 
+    }
+    
+    /* Mobile: Stack items naturally and reset order */
+    .pv-gallery-item, .pv-gallery-item.pv-reverse {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .pv-gallery-item.pv-reverse .pv-item-image { order: 1; }
+    .pv-gallery-item.pv-reverse .pv-item-details { order: 2; }
+    
+    .pv-gallery-list { gap: 80px; }
+    
+    /* Disable sticky on mobile */
+    .pv-item-image {
+        position: relative;
+        top: auto;
+        width: 100%;
+    }
+
+    .pv-item-details { text-align: center; }
+    .pv-item-specs { justify-content: center; font-size: 0.75rem; }
+    .pv-btn-inquire { align-self: center; width: auto; }
+
+    /* Reduced footer fonts */
+    .pv-exhibition-wrapper .pv-footer-content h2 { font-size: 1.8rem; }
+    .pv-footer-links a { font-size: 1rem; }
+    .pv-footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 400px) {
+    .pv-dossier-hero { height: 100vh; height: 100dvh; }
+    
+    /* ULTRA SMALL FONTS FOR SMALLER PHONES */
+    .pv-exhibition-wrapper h1.pv-hero-title { 
+        font-size: 1.8rem; 
+        letter-spacing: 3px; 
+    }
+    .pv-exhibition-wrapper h2 { 
+        font-size: 1.5rem; 
+    }
+    .pv-exhibition-wrapper .pv-item-details h3 { 
+        font-size: 1.4rem; 
+    }
+    .pv-exhibition-wrapper .pv-process-content-right h3 {
+        font-size: 1.3rem;
+    }
+    .pv-process-visuals-left { height: 60vh; }
+}

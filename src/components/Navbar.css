@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap');
+
+.navbar {
+  width: 100%;
+  height: 100px;
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  color: white;
+  background-color: rgba(0, 0, 0, 0);
+  font-weight: 100;
+  z-index: 100;
+  transition: background-color 0.4s ease; /* Smooth fade when entering cart */
+}
+
+/* Dynamic Class for Cart Page */
+.navbar.nav-dark-bg {
+  background-color: #0a0a0a; /* Deep premium black */
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 14px; 
+}
+
+.links p {
+  font-family: 'Cinzel', serif; 
+  font-size: 0.8vw; 
+  text-transform: uppercase; 
+  letter-spacing: 2.5px; 
+  transition: color 0.3s ease, transform 0.3s ease;
+  margin: 0; /* Reset margins */
+}
+
+.links p:hover {
+  color: #c4a36e; 
+  cursor: pointer;
+  transform: translateY(-2px); 
+}
+
+/* ====== DROPDOWN STYLING ====== */
+.nav-dropdown {
+  position: relative;
+  padding: 30px 0; /* Creates an invisible bridge to catch the mouse */
+}
+
+.dropdown-icon {
+  font-size: 0.65rem !important;
+  margin-left: 8px;
+  transform: translateY(-2px);
+  transition: transform 0.3s ease;
+}
+
+.nav-dropdown:hover .dropdown-icon {
+  transform: translateY(-2px) rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 80%;
+  left: 0;
+  background-color: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(196, 163, 110, 0.3);
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 0;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  animation: fadeSlideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dropdown-menu span {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  color: #e0e0e0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 15px 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dropdown-menu span:hover {
+  color: #c4a36e;
+  background-color: rgba(255, 255, 255, 0.04);
+  padding-left: 40px; /* Luxury hover indent */
+}
+
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== CENTER LOGO ====== */
+.logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2vw;
+  font-family: "Abril Fatface", serif;
+  font-weight: 100;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.logo:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.logo span {
+  font-family: "The Nautigal", cursive;
+  font-weight: 500;
+}
+
+/* ====== ICONS ====== */
+.links i {
+  font-size: 1.1vw;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.links i:hover {
+  transform: scale(1.1);
+  color: #c4a36e; 
+}
+
+/* ====== CART BADGE ====== */
+.cart-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-count-badge {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background: #c4a36e; 
+  color: #111111;
+  font-size: 0.6rem;
+  font-weight: 600;
+  padding: 2px 5px;
+  border-radius: 50%;
+  line-height: 1;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.82);
+  min-width: 16px;
+  text-align: center;
+}
+
+.right-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1024px) {
+  .navbar {
+    height: 90px;
+    padding: 0 25px;
+  }
+
+  .logo {
+    font-size: 2.8vw;
+  }
+
+  .links p {
+    font-size: 1.6vw;
+  }
+
+  .links i {
+    font-size: 1.6vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    height: 75px;
+    padding: 0 20px;
+  }
+
+  .logo {
+    font-size: 8vw;
+  }
+
+  /* Hide left links/dropdown */
+  .links p, .nav-dropdown {
+    display: none; 
+  }
+
+  /* Force the right links to stay anchored to the top right */
+  .right-links {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* Hide general icons, but explicitly keep the cart icon visible */
+  .links i {
+    display: none;
+  }
+
+  .cart-icon-wrapper i {
+    display: block; /* Brings the bag icon back */
+    font-size: 5.5vw;
+  }
+
+  /* Ensure the badge stays visible and positioned correctly on phone */
+  .cart-count-badge {
+    top: -5px;
+    right: -8px;
+    font-size: 0.7rem;
+    padding: 2px 5px;
+    min-width: 16px;
+    display: block; 
+  }
+}

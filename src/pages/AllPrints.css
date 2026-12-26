@@ -1,0 +1,456 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500&display=swap');
+
+:root {
+    --bg-elite: #faf9f6;          
+    --text-primary: #111111;      
+    --text-secondary: #555555;    
+    --accent-champagne: #88b019;  
+    --line-delicate: rgba(0, 0, 0, 0.06); 
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+.elite-prints-page {
+    background-color: var(--bg-elite);
+    min-height: 100vh;
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================
+   PRINTS BANNER
+   ========================================== */
+.elite-prints-banner {
+    position: relative;
+    height: 82vh;
+    width: 100%;
+    background-image: url("https://res.cloudinary.com/digze3wuc/image/upload/v1763391160/Untitled_design_5_jc9ytc.png");
+    background-size: cover;
+    background-position: center 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.banner-overlay-soft {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(20, 20, 20, 0.5), rgba(15, 15, 15, 0.85));
+    z-index: 1;
+}
+
+.banner-text-content {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.banner-eyebrow {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.banner-main-title {
+    font-family: var(--font-heading);
+    font-size: 3.5rem; 
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.banner-delicate-line {
+    width: 40px;
+    height: 1px;
+    background-color: var(--accent-champagne);
+    margin-bottom: 20px;
+}
+
+.banner-description {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #e0e0e0;
+    letter-spacing: 1px;
+}
+
+.elite-prints-main {
+    padding: 60px 5vw 150px 5vw;
+}
+
+/* ==========================================
+   CURATORIAL TOOLBAR (Filters & Toggles)
+   ========================================== */
+.curatorial-toolbar {
+    max-width: 1400px;
+    margin: 0 auto 60px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line-delicate);
+    padding-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.filter-group {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    position: relative;
+    padding-bottom: 5px;
+    transition: color 0.4s ease;
+}
+
+.filter-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 1px;
+    background-color: var(--accent-champagne);
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.filter-btn:hover { color: var(--text-primary); }
+.filter-btn.active { color: var(--text-primary); }
+.filter-btn.active::after { width: 100%; }
+
+.view-toggle-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.view-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+}
+
+.toggle-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0.5;
+}
+
+.toggle-btn:hover, .toggle-btn.active {
+    color: var(--text-primary);
+    opacity: 1;
+}
+
+/* ==========================================
+   LAYOUT DYNAMICS (Grid vs Exhibition)
+   ========================================== */
+.prints-layout-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    transition: all 0.6s ease;
+}
+
+/* --- GRID VIEW --- */
+.layout-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 80px 40px;
+}
+
+.layout-grid .print-item-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.layout-grid .print-image-wrapper {
+    width: 90%;
+    margin: 0 auto 25px auto;
+}
+
+.layout-grid .print-meta {
+    align-items: center;
+    text-align: center;
+}
+
+/* --- EXHIBITION VIEW (Creative Addition) --- */
+.layout-exhibition {
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.layout-exhibition .print-item-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.layout-exhibition .print-image-wrapper {
+    width: 100%;
+}
+
+.layout-exhibition .print-meta {
+    align-items: flex-start;
+    text-align: left;
+}
+
+.layout-exhibition .archive-print-title {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+/* Exhibition Extra Details */
+.exhibition-details {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.exhibition-divider {
+    width: 40px;
+    height: 1px;
+    background-color: var(--accent-champagne);
+    margin-bottom: 25px;
+}
+
+.exhibition-story {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin-bottom: 25px;
+}
+
+.exhibition-specs {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.spec-dot { color: var(--accent-champagne); }
+
+.btn-explore-exhibition {
+    background: transparent;
+    border: 1px solid var(--text-primary);
+    color: var(--text-primary);
+    padding: 12px 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.btn-explore-exhibition:hover {
+    background: var(--text-primary);
+    color: #fff;
+}
+
+
+/* ==========================================
+   SHARED ITEM STYLES & PRICING
+   ========================================== */
+.print-image-wrapper {
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    cursor: pointer;
+}
+
+.print-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Crossfade hover styles */
+.print-img.hover-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    z-index: 1;
+    transition: opacity 0.8s ease, transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.print-image-wrapper:hover .print-img.hover-img {
+    opacity: 1;
+}
+
+.print-hover-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 17, 17, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    z-index: 2; /* Ensures overlay stays above the crossfading images */
+}
+
+.print-hover-overlay span {
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 1px solid var(--accent-champagne);
+    padding-bottom: 5px;
+    transform: translateY(15px);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Maintain zoom effect on both images */
+.print-image-wrapper:hover .print-img.default-img { transform: scale(1.04); }
+.print-image-wrapper:hover .print-img.hover-img { transform: scale(1.04); }
+
+.print-image-wrapper:hover .print-hover-overlay { opacity: 1; }
+.print-image-wrapper:hover .print-hover-overlay span { transform: translateY(0); }
+
+.archive-print-title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.archive-print-title:hover { color: var(--accent-champagne); }
+
+.print-series {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+    margin-right: 12px;
+}
+
+/* ✅ NEW: PRICE TAG STYLING */
+.grid-price-tag {
+    margin-top: 12px;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid var(--accent-champagne);
+    padding-bottom: 3px;
+    display: inline-block;
+}
+
+.exhibition-price-tag {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    border-left: 2px solid var(--accent-champagne);
+    padding-left: 15px;
+}
+
+/* Empty State / Utilities */
+.elite-empty-state, .elite-loader {
+    text-align: center;
+    padding: 100px 0;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+.btn-elite-secondary {
+    margin-top: 20px;
+    background: transparent;
+    border: 1px solid var(--text-primary);
+    padding: 12px 30px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+@media (max-width: 1024px) {
+    .layout-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 60px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .elite-prints-banner { height: 70vh; }
+    .banner-main-title { font-size: 2.5rem; }
+    .elite-prints-main { padding: 40px 5vw 100px 5vw; }
+
+    /* Stack toolbar */
+    .curatorial-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .filter-group { gap: 15px; }
+    .view-toggle-group { display: none; /* Hide toggle on mobile, force grid */ }
+
+    .layout-grid, .layout-exhibition {
+        grid-template-columns: 1fr;
+        display: grid;
+        gap: 80px 0;
+    }
+
+    .layout-exhibition .print-item-wrapper {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .layout-grid .print-image-wrapper { width: 100%; }
+    .archive-print-title { font-size: 1.8rem; }
+    
+    .layout-exhibition .print-meta {
+        align-items: center;
+        text-align: center;
+    }
+    
+    .exhibition-details {
+        align-items: center;
+    }
+}

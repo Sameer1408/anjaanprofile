@@ -1,0 +1,2641 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500&display=swap');
+
+/*
+ * MEET ANJAAN — photographic / cinematic / editorial artist story.
+ * All selectors are scoped to .mav-page, leaving the rest of your site alone.
+ */
+.mav-page {
+  --mav-paper: #f5f2ec;
+  --mav-cream: #ebe5db;
+  --mav-ink: #171715;
+  --mav-white: #fffefa;
+  --mav-gold: #c9a77d;
+  --mav-grey: #716e69;
+  --mav-dark: #101110;
+  --mav-display: 'Playfair Display', serif;
+  --mav-serif: 'Cormorant Garamond', Georgia, serif;
+  --mav-body: 'Manrope', Arial, sans-serif;
+
+  background: var(--mav-paper);
+  color: var(--mav-ink);
+  font-family: var(--mav-body);
+  overflow: clip;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mav-page *,
+.mav-page *::before,
+.mav-page *::after { box-sizing: border-box; }
+.mav-page h1, .mav-page h2, .mav-page h3, .mav-page p,
+.mav-page blockquote { margin: 0; }
+.mav-page img { display: block; max-width: 100%; }
+.mav-page a { color: inherit; }
+.mav-main section[id] { scroll-margin-top: 72px; }
+.mav-page a:focus-visible { outline: 2px solid #ba8e53; outline-offset: 5px; }
+.mav-page ::selection { background: #bc4e39; color: #fff; }
+
+.mav-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-content: center;
+  gap: 20px;
+  justify-items: center;
+  color: #fbf7ed;
+  background: #151515;
+  pointer-events: all;
+}
+.mav-loader span {
+  font-family: var(--mav-display);
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  letter-spacing: 0.045em;
+}
+.mav-loader i { width: 44px; height: 1px; background: var(--mav-gold); }
+.mav-scroll-progress {
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: #c7a073;
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.mav-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: #69665f;
+  font-size: 0.64rem;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.mav-eyebrow--light { color: #e8dbca; }
+.mav-eyebrow-number {
+  display: inline-flex;
+  justify-content: center;
+  min-width: 30px;
+  padding-right: 13px;
+  border-right: 1px solid currentColor;
+  opacity: 0.72;
+}
+.mav-body-copy {
+  font-size: clamp(0.88rem, 1vw, 1.04rem);
+  color: #55524d;
+  font-weight: 400;
+  line-height: 1.95;
+}
+.mav-inline-link {
+  display: inline-flex;
+  gap: 24px;
+  align-items: center;
+  width: fit-content;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 11px;
+  text-decoration: none;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  transition: gap .25s ease, opacity .25s ease;
+}
+.mav-inline-link:hover { gap: 34px; opacity: .7; }
+.mav-tiny-divider { width: 45px; height: 1px; display: block; background: #9b7250; }
+
+/* 00. HERO — bottom-left type, full viewport moving image */
+.mav-hero {
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  min-height: 650px;
+  overflow: hidden;
+  color: #fff;
+  background: #151515;
+}
+/* Positive layers prevent photo/video from being buried behind section backgrounds. */
+.mav-hero-media, .mav-hero-shade { position: absolute; inset: 0; }
+.mav-hero-media { z-index: 0; }
+.mav-hero-shade { z-index: 1; }
+.mav-hero-kicker, .mav-hero-bottom { z-index: 2; }
+.mav-hero-media { background: #171717 url('https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597515/artist.jpg') center 30% / cover no-repeat; }
+.mav-hero-video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.mav-hero-shade {
+  background: linear-gradient(180deg, rgba(0,0,0,.29) 0%, rgba(0,0,0,.11) 33%, rgba(0,0,0,.33) 56%, rgba(0,0,0,.83) 100%);
+}
+.mav-hero-kicker {
+  position: absolute;
+  left: clamp(24px, 5.4vw, 110px);
+  right: clamp(24px, 5.4vw, 110px);
+  top: clamp(96px, 10vw, 150px);
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+.mav-hero-bottom {
+  position: absolute;
+  bottom: clamp(40px, 5vw, 76px);
+  left: clamp(24px, 5.4vw, 110px);
+  right: clamp(24px, 5.4vw, 110px);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+}
+.mav-hero-heading-wrap { min-width: 0; }
+.mav-hero-small {
+  margin-bottom: clamp(12px, 2vw, 24px) !important;
+  font-size: clamp(.65rem, 1.05vw, .82rem);
+  letter-spacing: .15em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.mav-hero-title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--mav-display);
+  font-size: clamp(4rem, 10vw, 10rem);
+  font-weight: 400;
+  letter-spacing: -.015em;
+  line-height: .81;
+  text-transform: uppercase;
+  text-wrap: nowrap;
+}
+.mav-hero-title span { display: block; }
+.mav-hero-scroll {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 0 0 14px;
+  white-space: nowrap;
+  text-decoration: none;
+  font-size: .59rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  writing-mode: vertical-rl;
+}
+.mav-arrow-down { font-family: var(--mav-body); font-size: 2rem; font-weight: 300; }
+
+/* 01. WHO IS ANJAAN — offset portrait + giant editorial title */
+.mav-intro {
+  position: relative;
+  padding: clamp(95px, 10vw, 170px) clamp(22px, 5.5vw, 110px) clamp(100px, 11vw, 190px);
+  overflow: hidden;
+  background: var(--mav-paper);
+}
+.mav-intro-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: clamp(55px, 7vw, 110px);
+}
+.mav-intro-aside { font-size: .58rem; letter-spacing: .15em; color: #77736d; }
+.mav-intro-grid {
+  max-width: 1580px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  gap: clamp(30px, 4vw, 70px);
+  align-items: center;
+}
+.mav-intro-words { position: relative; z-index: 2; }
+.mav-display-heading {
+  max-width: 900px;
+  margin-bottom: clamp(28px, 5vw, 80px) !important;
+  font-family: var(--mav-display);
+  font-size: clamp(3.3rem, 6.8vw, 6.5rem);
+  font-weight: 400;
+  line-height: .92;
+  letter-spacing: -.02em;
+}
+.mav-display-heading em { font-family: var(--mav-serif); font-size: 1.06em; font-weight: 500; line-height: .75; }
+.mav-intro-lead {
+  margin-bottom: 25px !important;
+  font-family: var(--mav-serif);
+  font-size: clamp(1.75rem, 2.4vw, 2.9rem);
+  line-height: 1.04;
+  letter-spacing: -.025em;
+}
+.mav-intro-lead em { font-weight: 500; }
+.mav-intro-words .mav-body-copy { max-width: 490px; margin-bottom: 17px; }
+.mav-portrait-wrap { position: relative; margin-top: 85px; }
+.mav-portrait-image { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #b1a497; }
+.mav-portrait-image img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.20); }
+.mav-image-credit {
+  display: block;
+  padding-top: 14px;
+  text-align: right;
+  font-size: .56rem;
+  letter-spacing: .19em;
+  color: #7e766f;
+}
+.mav-intro-sideword {
+  position: absolute;
+  bottom: 30px;
+  left: clamp(22px, 5.5vw, 110px);
+  font-family: var(--mav-display);
+  font-size: clamp(6rem, 12vw, 14rem);
+  letter-spacing: -.05em;
+  line-height: .85;
+  color: #e8e3da;
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: .63;
+}
+
+/* 02. FULL ARTWORK BLEED */
+.mav-art-interlude {
+  position: relative;
+  isolation: isolate;
+  min-height: min(900px, 94svh);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  color: #fff;
+  background: #49131c;
+}
+.mav-art-interlude-image,
+.mav-art-interlude-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mav-art-interlude-image { z-index: 0; object-fit: cover; object-position: center 50%; }
+.mav-art-interlude-shade { z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(17,9,8,.75), rgba(17,9,8,.16) 85%), linear-gradient(0deg, rgba(15,10,8,.6), transparent 75%); }
+.mav-art-interlude-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  padding: clamp(50px, 7vw, 120px) clamp(22px, 5.5vw, 110px);
+}
+.mav-art-interlude-copy h2 {
+  margin: 30px 0 20px;
+  font-family: var(--mav-display);
+  font-size: clamp(3.5rem, 7.8vw, 7.3rem);
+  font-weight: 400;
+  letter-spacing: -.012em;
+  line-height: .91;
+}
+.mav-art-interlude-copy h2 span { font-family: var(--mav-serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
+.mav-art-interlude-copy p { max-width: 540px; font-size: clamp(.82rem, 1.1vw, 1rem); line-height: 1.8; }
+.mav-art-bottom-caption {
+  position: absolute;
+  z-index: 2;
+  right: 35px;
+  bottom: 30px;
+  color: #e3dcd3;
+  font-size: .55rem;
+  letter-spacing: .19em;
+}
+
+/* 03. MOSAIC — deliberately unequal crops, no cards */
+.mav-practice { background: #fffefa; padding: clamp(100px, 11vw, 180px) clamp(22px, 5.5vw, 110px) clamp(110px, 12vw, 200px); }
+.mav-practice-top { max-width: 1400px; margin: 0 auto clamp(70px, 7vw, 120px); }
+.mav-practice-top h2 {
+  margin: 26px 0 0;
+  font-family: var(--mav-display);
+  font-size: clamp(3.4rem, 7vw, 7rem);
+  font-weight: 400;
+  line-height: .91;
+}
+.mav-practice-top h2 em { font-family: var(--mav-serif); font-size: .85em; font-weight: 400; letter-spacing: -.025em; }
+.mav-practice-composition {
+  max-width: 1470px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.13fr .64fr 1fr;
+  gap: clamp(18px, 3vw, 56px);
+  align-items: start;
+}
+.mav-practice-image-one, .mav-practice-image-two { margin: 0; }
+.mav-practice-image-one img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center; }
+.mav-practice-image-two { margin-top: clamp(90px, 11vw, 180px); }
+.mav-practice-image-two img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+.mav-practice-image-one span, .mav-practice-image-two span {
+  display: block;
+  margin-top: 12px;
+  font-size: .56rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  color: #78716b;
+}
+.mav-practice-text { padding-top: clamp(40px, 9vw, 155px); }
+.mav-practice-text p {
+  margin: 35px 0 30px;
+  font-family: var(--mav-serif);
+  font-size: clamp(1.65rem, 2.2vw, 3rem);
+  line-height: 1.18;
+}
+
+/* 04. THE IDEA — dark field with a large philosophical statement */
+.mav-idea {
+  position: relative;
+  isolation: isolate;
+  min-height: 800px;
+  overflow: hidden;
+  padding: clamp(80px, 9vw, 140px) clamp(22px, 5.5vw, 110px) clamp(100px, 10vw, 160px);
+  color: #f2ece3;
+  background: #161c19;
+}
+.mav-idea-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.mav-idea-header > span:last-child { font-size: .58rem; letter-spacing: .16em; color: #9da69e; }
+.mav-idea-title {
+  position: relative;
+  z-index: 2;
+  margin: clamp(100px, 10vw, 180px) 0 clamp(65px, 7vw, 120px) !important;
+  font-family: var(--mav-display);
+  font-weight: 400;
+  font-size: clamp(4rem, 10vw, 10rem);
+  line-height: .81;
+  letter-spacing: -.015em;
+}
+.mav-idea-title em { font-family: var(--mav-serif); font-weight: 400; font-size: .9em; }
+.mav-idea-lower { display: grid; grid-template-columns: 1fr .7fr; gap: clamp(30px, 10vw, 150px); align-items: end; position: relative; z-index: 2; }
+.mav-idea-philosophy p { margin-bottom: 12px; font-family: var(--mav-serif); font-size: clamp(3rem, 5vw, 5rem); color: #ddbc90; }
+.mav-idea-philosophy span { font-size: .59rem; letter-spacing: .17em; color: #d0c0ae; }
+.mav-idea-description { max-width: 510px; }
+.mav-idea-description h3 { margin: 0 0 27px; font-family: var(--mav-serif); font-weight: 400; font-size: clamp(2rem, 3vw, 3.7rem); }
+.mav-idea-description p { margin-bottom: 22px; color: #c7c9c4; font-size: .88rem; line-height: 1.95; }
+.mav-idea-backdrop-text { position: absolute; bottom: -120px; left: -40px; font-family: var(--mav-display); font-size: min(35vw, 550px); line-height: 1; letter-spacing: -.04em; color: #222a26; z-index: 1; pointer-events: none; }
+
+/* 05. WORLD FRAMES — a composed narrative, NOT tabs or an artwork index */
+.mav-world { background: var(--mav-paper); padding: clamp(90px, 10vw, 170px) 0 clamp(100px, 11vw, 180px); }
+.mav-world-intro { padding-inline: clamp(22px, 5.5vw, 110px); }
+.mav-world-intro h2 {
+  margin: 35px 0 clamp(65px, 7vw, 120px);
+  font-family: var(--mav-display);
+  font-weight: 400;
+  font-size: clamp(4rem, 9vw, 9rem);
+  letter-spacing: -.017em;
+  line-height: .85;
+}
+.mav-world-intro h2 em { font-family: var(--mav-serif); font-size: 1.08em; letter-spacing: -.03em; font-weight: 400; }
+.mav-world-stage { position: relative; margin: auto; width: calc(100% - clamp(44px, 11vw, 220px)); max-width: 1480px; aspect-ratio: 18 / 9; background: #202b27; overflow: hidden; color: #f4e9dc; }
+.mav-world-stage > img { width: 100%; height: 100%; object-fit: cover; }
+.mav-world-stage-art {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 78% 10%, rgba(191,129,54,.32), transparent 40%), linear-gradient(125deg, #182f2a 0%, #314c3a 46%, #241c17 100%);
+  text-align: center;
+}
+.mav-world-stage-art::before,
+.mav-world-stage-art::after {
+  content: '';
+  position: absolute;
+  width: 75%;
+  height: 135%;
+  border: 1px solid rgba(211,171,115,.38);
+  border-radius: 50%;
+  transform: rotate(-36deg);
+  pointer-events: none;
+}
+.mav-world-stage-art::before { left: -32%; bottom: -86%; }
+.mav-world-stage-art::after { right: -35%; top: -86%; }
+.mav-world-stage-art span { z-index: 1; font-family: var(--mav-serif); font-size: clamp(2rem, 5vw, 7rem); font-style: italic; line-height: 1.1; }
+.mav-world-stage-art strong { z-index: 1; font-family: var(--mav-display); font-size: clamp(3.4rem, 8vw, 8rem); font-weight: 400; line-height: .85; }
+.mav-world-stage-caption { position: absolute; z-index: 2; bottom: 24px; left: 30px; font-size: .58rem; letter-spacing: .19em; }
+.mav-world-end { width: min(680px, calc(100% - 44px)); margin: clamp(65px, 7vw, 115px) clamp(22px, 5.5vw, 110px) 0 auto; }
+.mav-world-end p { margin-bottom: 30px; color: #524d47; font-family: var(--mav-serif); font-size: clamp(1.4rem, 2vw, 2.1rem); line-height: 1.3; }
+.mav-world-end strong { font-weight: 500; color: #1e1d19; }
+
+/* Decorative art layer is mobile-only; the desktop World Frames poster stays unchanged. */
+.mav-world-mobile-painting { display: none; }
+
+/* 06. THE ORIGIN — quieter relief after visual drama */
+.mav-origin { padding: clamp(100px, 12vw, 200px) clamp(22px, 5.5vw, 110px); background: #e9e3d9; }
+.mav-origin-inner { max-width: 1450px; margin: auto; }
+.mav-origin h2 { margin: 55px 0 65px; font-family: var(--mav-display); font-weight: 400; line-height: .9; font-size: clamp(3.8rem, 7.7vw, 8rem); letter-spacing: -.01em; }
+.mav-origin h2 em { font-family: var(--mav-serif); font-weight: 400; font-size: 1.02em; }
+.mav-origin-content { display: grid; grid-template-columns: 1fr 1fr; gap: 10%; align-items: start; }
+.mav-origin-content > p { max-width: 510px; color: #625a53; font-size: clamp(.92rem, 1.2vw, 1.1rem); line-height: 1.95; }
+.mav-origin-content blockquote { max-width: 590px; font-family: var(--mav-serif); font-style: italic; font-size: clamp(2.2rem, 3.5vw, 4.5rem); line-height: 1.09; letter-spacing: -.022em; }
+
+/* Optional artist interview */
+.mav-film { padding: 100px clamp(22px, 5.5vw, 110px); color: #f2eade; background: #171817; }
+.mav-film-heading { display: flex; justify-content: space-between; align-items: end; gap: 22px; margin-bottom: 42px; }
+.mav-film-heading h2 { font-family: var(--mav-display); font-weight: 400; font-size: clamp(2.8rem, 5vw, 5.6rem); line-height: 1; }
+.mav-film-video-wrap { max-width: 1340px; margin: 0 auto; background: #000; }
+.mav-film-video-wrap video { width: 100%; aspect-ratio: 16 / 9; display: block; object-fit: contain; }
+
+/* 07. ART HOUSE — a subtle passing chapter, not an advertisement */
+.mav-house { display: grid; grid-template-columns: 47% 53%; min-height: 720px; background: #fdfbf7; }
+.mav-house-image { position: relative; min-height: 600px; overflow: hidden; }
+.mav-house-image img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
+.mav-house-content { padding: clamp(60px, 7vw, 125px) clamp(24px, 6vw, 115px); display: flex; flex-direction: column; justify-content: center; }
+.mav-house-content h2 { margin: 50px 0 40px; font-family: var(--mav-display); font-size: clamp(3rem, 5.5vw, 6rem); font-weight: 400; line-height: .9; letter-spacing: -.015em; }
+.mav-house-content h2 em { font-family: var(--mav-serif); font-size: 1em; font-weight: 400; }
+.mav-house-content p { max-width: 550px; color: #645e57; font-size: .92rem; line-height: 2; }
+.mav-house-content strong { color: #252321; font-weight: 600; }
+
+/* 08. FINAL — immersive, but restrained invitation */
+.mav-outro { position: relative; isolation: isolate; padding: clamp(100px, 10vw, 170px) clamp(22px, 5.5vw, 110px); min-height: 700px; display: flex; align-items: center; overflow: hidden; color: #fff; background: #141311; }
+.mav-outro-media { position: absolute; z-index: 0; inset: 0; }
+.mav-outro-media img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.25) saturate(.55); }
+.mav-outro::after { position: absolute; z-index: 1; pointer-events: none; inset: 0; content: ''; background: linear-gradient(90deg, rgba(13,13,12,.94), rgba(13,13,12,.54)); }
+.mav-outro-inner { position: relative; z-index: 2; width: 100%; max-width: 1490px; margin: auto; }
+.mav-outro h2 { margin: 40px 0 95px; font-family: var(--mav-display); font-size: clamp(3.6rem, 7.8vw, 8rem); line-height: .9; font-weight: 400; }
+.mav-outro h2 em { font-family: var(--mav-serif); font-weight: 400; font-size: .95em; }
+.mav-outro-bottom { display: flex; justify-content: space-between; align-items: end; gap: 30px; }
+.mav-outro-bottom p { max-width: 470px; color: #d1c5b7; font-size: .87rem; line-height: 1.8; }
+.mav-outro-link { display: inline-flex; justify-content: space-between; align-items: center; gap: 65px; padding: 0 0 14px; border-bottom: 1px solid #dac2a7; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-decoration: none; transition: gap .25s ease; white-space: nowrap; }
+.mav-outro-link:hover { gap: 84px; }
+.mav-outro-link > span { font-size: 1.3rem; line-height: 0; }
+
+@media (max-width: 1180px) {
+  .mav-hero-title { font-size: clamp(4rem, 9.5vw, 8rem); }
+  .mav-intro-grid { grid-template-columns: 1fr .85fr; }
+  .mav-practice-composition { grid-template-columns: 1fr .85fr; }
+  .mav-practice-text { grid-column: 2; grid-row: 1; padding-top: 50px; }
+  .mav-practice-image-two { grid-column: 2; margin-top: 0; }
+  .mav-house-content h2 { font-size: clamp(3rem, 5.2vw, 5.8rem); }
+}
+
+@media (max-width: 800px) {
+  .mav-hero { min-height: 640px; }
+  .mav-hero-kicker { top: 105px; }
+  .mav-hero-title { font-size: clamp(3.8rem, 10vw, 7rem); }
+  .mav-hero-scroll { display: none; }
+  .mav-intro-grid { grid-template-columns: 1fr; }
+  .mav-intro-topline { margin-bottom: 55px; }
+  .mav-intro-aside { display: none; }
+  .mav-intro-words .mav-body-copy { max-width: 620px; }
+  .mav-portrait-wrap { max-width: 570px; margin: 30px 0 0 auto; width: 83%; }
+  .mav-intro-sideword { bottom: 20px; }
+  .mav-art-interlude { min-height: 700px; }
+  .mav-art-interlude-copy { padding-bottom: 95px; }
+  .mav-practice-top h2 { font-size: clamp(3.2rem, 7vw, 6rem); }
+  .mav-practice-composition { grid-template-columns: 1fr 1fr; }
+  .mav-practice-text { grid-column: 2; grid-row: 1; padding-top: 0; }
+  .mav-practice-image-two { margin-top: 0; }
+  .mav-idea { min-height: 700px; }
+  .mav-idea-lower { grid-template-columns: 1fr; gap: 50px; }
+  .mav-idea-description { margin-left: auto; }
+  .mav-world-stage { aspect-ratio: 4/3; }
+  .mav-origin-content { grid-template-columns: 1fr; gap: 50px; }
+  .mav-house { grid-template-columns: 1fr; }
+  .mav-house-image { min-height: 580px; }
+  .mav-house-content { padding-block: 80px; }
+  .mav-house-content h2 { font-size: clamp(3.3rem, 7.5vw, 6rem); }
+  .mav-outro { min-height: 620px; }
+}
+
+@media (max-width: 560px) {
+  .mav-hero { height: 94svh; min-height: 540px; }
+  .mav-hero-kicker { top: 88px; font-size: .52rem; }
+  .mav-hero-kicker span:last-child { display: none; }
+  .mav-hero-bottom { bottom: 56px; }
+  .mav-hero-small { font-size: .59rem; letter-spacing: .1em; }
+  .mav-hero-title { font-size: clamp(3.7rem, 13vw, 5.5rem); line-height: .84; }
+  .mav-intro { padding-block: 85px 110px; }
+  .mav-intro-topline { margin-bottom: 45px; }
+  .mav-display-heading { font-size: clamp(3rem, 12vw, 5rem); margin-bottom: 55px !important; }
+  .mav-intro-lead { font-size: 2rem; }
+  .mav-portrait-wrap { width: 90%; }
+  .mav-art-interlude { min-height: 680px; }
+  .mav-art-interlude-copy h2 { font-size: clamp(3rem, 10vw, 5rem); }
+  .mav-art-bottom-caption { right: 24px; bottom: 18px; font-size: .45rem; }
+  .mav-practice { padding-block: 90px 110px; }
+  .mav-practice-top h2 { font-size: clamp(3rem, 10vw, 4.7rem); }
+  .mav-practice-composition { grid-template-columns: 1fr; gap: 50px; }
+  .mav-practice-image-one { grid-row: 1; }
+  .mav-practice-text { grid-row: 2; grid-column: 1; padding: 0 12px 0 25px; }
+  .mav-practice-image-two { grid-row: 3; grid-column: 1; width: 85%; margin-left: auto; }
+  .mav-practice-text p { max-width: 500px; font-size: clamp(2rem, 8vw, 3rem); }
+  .mav-idea { padding-block: 90px 110px; min-height: 760px; }
+  .mav-idea-header > span:last-child { display: none; }
+  .mav-idea-title { margin: 110px 0 65px !important; font-size: clamp(3.6rem, 11vw, 5.7rem); }
+  .mav-idea-description { margin-left: 0; }
+  .mav-idea-backdrop-text { bottom: -35px; left: -20px; font-size: 49vw; }
+  .mav-world { padding-block: 100px; }
+  .mav-world-intro h2 { font-size: clamp(3.5rem, 12vw, 6.5rem); margin-block: 37px 58px; }
+  .mav-world-stage { width: calc(100% - 44px); aspect-ratio: 1/1.25; }
+  .mav-world-stage-art strong { font-size: clamp(3.5rem, 12vw, 6rem); }
+  .mav-world-stage-art span { font-size: clamp(2.8rem, 10vw, 4rem); }
+  .mav-world-stage-caption { bottom: 18px; left: 20px; font-size: .46rem; }
+  .mav-world-end { margin: 70px 22px 0; }
+  .mav-world-end p { font-size: clamp(1.75rem, 7vw, 2.5rem); }
+  .mav-origin { padding-block: 95px 115px; }
+  .mav-origin h2 { margin: 60px 0; font-size: clamp(3.1rem, 10vw, 5.6rem); }
+  .mav-origin-content blockquote { font-size: clamp(2.7rem, 10vw, 4rem); }
+  .mav-film { padding-block: 75px; }
+  .mav-film-heading { display: block; }
+  .mav-film-heading h2 { margin-top: 30px; font-size: 3rem; }
+  .mav-house-image { min-height: 430px; }
+  .mav-house-content { padding-block: 92px 105px; }
+  .mav-house-content h2 { font-size: clamp(3.2rem, 9vw, 5rem); }
+  .mav-outro { min-height: 650px; }
+  .mav-outro h2 { font-size: clamp(3.5rem, 11vw, 5.5rem); margin: 50px 0 85px; }
+  .mav-outro-bottom { display: flex; flex-direction: column; align-items: flex-start; gap: 34px; }
+  .mav-outro-link { gap: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mav-page *, .mav-page *::before, .mav-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  .mav-hero-video { display: none; }
+}
+
+/* Failsafe: paint layers remain visible even when scroll animations do not fire. */
+.mav-page .mav-portrait-image img,
+.mav-page .mav-practice-image-one img,
+.mav-page .mav-practice-image-two img,
+.mav-page .mav-art-interlude-image,
+.mav-page .mav-house-image img,
+.mav-page .mav-outro-media img {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* ===========================================================
+   ARTISTIC ENQUIRY — unobtrusive link from the paintings section
+   =========================================================== */
+.mav-project-note {
+  max-width: 1470px;
+  margin: clamp(65px, 8vw, 115px) auto 0;
+  border-top: 1px solid rgba(23, 23, 21, .15);
+  padding-top: clamp(25px, 3vw, 45px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: end;
+}
+.mav-project-note-copy { max-width: 650px; }
+.mav-project-note-label {
+  display: block;
+  color: #777067;
+  font-size: .66rem;
+  letter-spacing: .15em;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.mav-project-note p { font-size: .92rem; line-height: 1.85; color: #5e5851; }
+.mav-project-note .mav-inline-link { flex-shrink: 0; }
+
+/* ===========================================================
+   SELECTED EXHIBITIONS & ASSOCIATIONS — calm gallery wordmarks
+   Logo URLs can be supplied later; typographic fallbacks always work.
+   =========================================================== */
+.mav-institutions {
+  background: #fffefa;
+  padding: clamp(85px, 9vw, 135px) clamp(22px, 5.5vw, 110px);
+  border-bottom: 1px solid rgba(23, 23, 21, .06);
+}
+.mav-institutions-inner { max-width: 1400px; margin: auto; }
+.mav-institutions-heading {
+  max-width: 1020px;
+  font-family: var(--mav-serif);
+  font-size: clamp(2.9rem, 5.5vw, 6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -.025em;
+  margin: 27px 0 25px !important;
+}
+.mav-institutions-heading em { font-weight: 400; }
+.mav-institutions-intro {
+  max-width: 570px;
+  font-size: .95rem;
+  line-height: 1.85;
+  color: #65605a;
+}
+.mav-institutions-group { margin-top: clamp(60px, 7vw, 105px); }
+.mav-institutions-group h3 {
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #797168;
+  margin-bottom: 20px;
+}
+.mav-institutions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(23, 23, 21, .16);
+}
+.mav-institution-item {
+  min-height: 145px;
+  padding: 27px 18px 22px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(23, 23, 21, .12);
+}
+.mav-institution-item:not(:first-child) { padding-left: 22px; border-left: 1px solid rgba(23, 23, 21, .09); }
+.mav-institution-identity { display: flex; align-items: center; min-height: 60px; }
+.mav-institution-identity img { display: block; width: auto; max-width: 100%; height: auto; max-height: 62px; object-fit: contain; }
+.mav-institution-wordmark {
+  font-family: var(--mav-serif);
+  font-size: clamp(1.6rem, 2.25vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.03;
+}
+.mav-institution-location { color: #8a8177; font-size: .63rem; letter-spacing: .05em; line-height: 1.6; }
+.mav-institutions-group--association { margin-top: clamp(45px, 6vw, 75px); }
+.mav-institutions-grid--association { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 800px) {
+  .mav-project-note { grid-template-columns: 1fr; gap: 28px; }
+  .mav-institutions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mav-institution-item:nth-child(odd) { padding-left: 0; border-left: none; }
+  .mav-institution-item:nth-child(even) { padding-left: 22px; border-left: 1px solid rgba(23, 23, 21, .09); }
+}
+@media (max-width: 560px) {
+  .mav-institutions-heading { font-size: clamp(2.5rem, 10vw, 3.7rem); }
+  .mav-institutions-grid { grid-template-columns: 1fr 1fr; }
+  .mav-institution-item { min-height: 120px; padding: 20px 12px 17px 0; }
+  .mav-institution-item:nth-child(even) { padding-left: 12px; }
+  .mav-institution-wordmark { font-size: 1.45rem; }
+  .mav-project-note p { font-size: .87rem; }
+}
+
+
+/* ================================================================
+   MOBILE REFINEMENT — October 2026
+   Desktop typography, content and page layout remain unchanged.
+   ================================================================ */
+@media (max-width: 560px) {
+  /* A shorter, calmer opening on phones */
+  .mav-page .mav-hero {
+    height: 80vh;
+    height: 80svh;
+    min-height: 0;
+  }
+  .mav-page .mav-hero-video {
+    object-position: center center;
+  }
+  .mav-page .mav-hero-bottom {
+    left: 22px;
+    right: 22px;
+    bottom: clamp(30px, 5vh, 48px);
+  }
+  .mav-page .mav-hero-heading-wrap { width: 100%; }
+  .mav-page .mav-hero-title {
+    font-size: clamp(2.8rem, 12vw, 4rem);
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: normal;
+    text-wrap: wrap;
+  }
+  /* MEET is deliberately smaller than ANJAAN */
+  .mav-page .mav-hero-title span:first-child {
+    font-size: clamp(1.35rem, 6.5vw, 2rem);
+    font-family: var(--mav-body);
+    font-weight: 500;
+    letter-spacing: .15em;
+    line-height: 1.25;
+    margin-bottom: .45rem;
+  }
+  .mav-page .mav-hero-title span:last-child {
+    font-size: clamp(2.8rem, 12vw, 4rem);
+    line-height: 1;
+    font-weight: 400;
+  }
+
+  /* The artist portrait is smaller and sits centered in the mobile column */
+  .mav-page .mav-portrait-wrap {
+    width: min(76%, 320px);
+    max-width: 320px;
+    margin: 26px auto 0;
+    justify-self: center;
+  }
+  .mav-page .mav-portrait-image img {
+    object-position: center center;
+  }
+  .mav-page .mav-image-credit { text-align: center; }
+
+  /* All artwork frames and their crops are centrally positioned */
+  .mav-page .mav-art-interlude-image,
+  .mav-page .mav-practice-image-one img,
+  .mav-page .mav-practice-image-two img,
+  .mav-page .mav-world-stage > img,
+  .mav-page .mav-house-image img,
+  .mav-page .mav-outro-media img {
+    object-position: center center;
+  }
+  .mav-page .mav-practice-image-one,
+  .mav-page .mav-practice-image-two {
+    width: min(100%, 430px);
+    margin: 0 auto;
+    justify-self: center;
+  }
+  .mav-page .mav-world-stage { margin-inline: auto; }
+
+  /* The World Frames typographic poster receives a real artwork crop on phones. */
+  .mav-page .mav-world-stage-art {
+    background: #1b2821;
+    isolation: isolate;
+  }
+  .mav-page .mav-world-mobile-painting {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: brightness(.45) saturate(.8);
+    transform: scale(1.02);
+  }
+  .mav-page .mav-world-stage-art::before,
+  .mav-page .mav-world-stage-art::after { display: none; }
+  .mav-page .mav-world-stage-art span,
+  .mav-page .mav-world-stage-art strong {
+    position: relative;
+    z-index: 1;
+    color: #fffaf2;
+    text-shadow: 0 2px 22px rgba(0, 0, 0, .38);
+  }
+  .mav-page .mav-world-stage-art strong { font-size: clamp(2.9rem, 12vw, 4rem); }
+  .mav-page .mav-world-stage-art span { font-size: clamp(2rem, 8vw, 3rem); }
+  .mav-page .mav-world-stage-caption { color: #fff7eb; }
+}
+
+
+/* ===========================================================
+   OCT 2026 — DESKTOP/LAPTOP REFINEMENTS
+   Only affects viewports over 800px; mobile art crops & hero unchanged.
+   =========================================================== */
+@media (min-width: 801px) {
+  .mav-page .mav-hero {
+    height: 100vh;
+    height: 100svh;
+    min-height: 490px;
+  }
+  .mav-page .mav-hero-title {
+    font-size: clamp(3.6rem, 7.2vw, 7.3rem);
+    line-height: .92;
+  }
+  .mav-page .mav-idea {
+    min-height: 0;
+    padding-top: clamp(70px, 6.2vw, 105px);
+    padding-bottom: clamp(75px, 6.5vw, 110px);
+  }
+  .mav-page .mav-idea-title {
+    margin: clamp(40px, 4vw, 72px) 0 clamp(26px, 3vw, 46px) !important;
+    font-size: clamp(3.7rem, 8.4vw, 8.8rem);
+    line-height: .94;
+  }
+  .mav-page .mav-idea-lower {
+    align-items: start;
+    gap: clamp(35px, 7vw, 115px);
+  }
+  .mav-page .mav-idea-backdrop-text { bottom: -96px; }
+}
+
+/* Institution cards: real logo + institution name in the SAME bordered box. */
+.mav-page .mav-institutions-grid {
+  gap: 14px;
+  border-top: 0;
+}
+.mav-page .mav-institution-item,
+.mav-page .mav-institution-item:not(:first-child),
+.mav-page .mav-institution-item:nth-child(odd),
+.mav-page .mav-institution-item:nth-child(even) {
+  min-height: 205px;
+  border: 1px solid #e3ddd4;
+  padding: clamp(18px, 2.3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  background: #fffefa;
+}
+.mav-page .mav-institution-identity {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.mav-page .mav-institution-logo {
+  min-height: 72px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.mav-page .mav-institution-logo img {
+  max-height: 70px;
+  max-width: min(100%, 175px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+}
+.mav-page .mav-institution-monogram {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d2c9bb;
+  color: #7a6b58;
+  font-family: var(--mav-serif);
+  font-size: 1.4rem;
+  letter-spacing: -.025em;
+  font-weight: 500;
+}
+.mav-page .mav-institution-wordmark {
+  font-size: clamp(1.3rem, 1.9vw, 1.8rem);
+  line-height: 1.1;
+}
+.mav-page .mav-institution-location { margin-top: auto; }
+
+/* Polished, editorial enquiry — integrated into the existing visual language. */
+.mav-page .mav-enquiry {
+  padding: clamp(85px, 9vw, 155px) clamp(22px, 5.5vw, 110px);
+  background: #eee9e1;
+  border-top: 1px solid #ddd4c8;
+}
+.mav-page .mav-enquiry-inner {
+  max-width: 1390px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(50px, 8vw, 150px);
+}
+.mav-page .mav-enquiry-intro h2 {
+  font-family: var(--mav-serif);
+  font-weight: 400;
+  font-size: clamp(3.25rem, 5.4vw, 6rem);
+  line-height: 1.01;
+  margin: 42px 0 32px;
+  letter-spacing: -.025em;
+}
+.mav-page .mav-enquiry-intro h2 em { font-weight: 400; }
+.mav-page .mav-enquiry-intro > p {
+  max-width: 450px;
+  color: #625a53;
+  line-height: 1.9;
+  font-size: .95rem;
+}
+.mav-page .mav-enquiry-small {
+  display: block;
+  margin-top: 54px;
+  font-size: .65rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  line-height: 1.8;
+  color: #867d72;
+}
+.mav-page .mav-enquiry-form-shell {
+  background: #fffefa;
+  padding: clamp(30px, 4.2vw, 72px);
+  border: 1px solid #e5ded4;
+}
+.mav-page .mav-enquiry-form-overline {
+  color: #81776b;
+  font-size: .65rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+}
+.mav-page .mav-enquiry-form-greeting {
+  font-family: var(--mav-serif);
+  font-size: clamp(1.8rem, 2.45vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 24px 0 39px;
+  color: #25231f;
+}
+.mav-page .mav-enquiry-form { display: flex; flex-direction: column; gap: 24px; }
+.mav-page .mav-enquiry-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 23px; }
+.mav-page .mav-enquiry-field { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mav-page .mav-enquiry-field > span {
+  color: #5e5850;
+  font-size: .75rem;
+  font-weight: 600;
+}
+.mav-page .mav-enquiry-field small { color: #999087; font-weight: 400; font-size: .72rem; }
+.mav-page .mav-enquiry-field input,
+.mav-page .mav-enquiry-field select,
+.mav-page .mav-enquiry-field textarea {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #d6cfc4;
+  border-radius: 0;
+  color: #282621;
+  background: #fff;
+  padding: 14px 15px;
+  font-size: .86rem;
+  font-weight: 400;
+  font-family: var(--mav-body);
+  line-height: 1.5;
+  transition: border-color .2s ease;
+}
+.mav-page .mav-enquiry-field input:focus,
+.mav-page .mav-enquiry-field select:focus,
+.mav-page .mav-enquiry-field textarea:focus { outline: 1px solid #a68f71; border-color: #a68f71; }
+.mav-page .mav-enquiry-field textarea { resize: vertical; min-height: 90px; }
+.mav-page .mav-enquiry-submit {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: #23251f;
+  color: #fbf9f3;
+  border: 1px solid #23251f;
+  padding: 19px 23px;
+  font-family: var(--mav-body);
+  font-size: .70rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.mav-page .mav-enquiry-submit:hover { background: #414438; }
+.mav-page .mav-enquiry-submit:focus-visible { outline: 2px solid #a68f71; outline-offset: 4px; }
+.mav-page .mav-enquiry-submit span { font-size: 1.15rem; }
+.mav-page .mav-enquiry-privacy { font-size: .72rem; color: #817970; line-height: 1.8; }
+.mav-page .mav-enquiry-privacy a { text-underline-offset: 3px; }
+.mav-page .mav-idea-enquire { margin-top: 16px; color: #f3e5d5; }
+
+@media (max-width: 900px) {
+  .mav-page .mav-enquiry-inner { grid-template-columns: 1fr; gap: 45px; }
+  .mav-page .mav-enquiry-intro h2 { margin-top: 26px; font-size: clamp(2.9rem, 9vw, 5rem); }
+  .mav-page .mav-enquiry-small { margin-top: 25px; }
+}
+@media (max-width: 560px) {
+  .mav-page .mav-enquiry { padding-block: 72px 90px; }
+  .mav-page .mav-enquiry-field-row { grid-template-columns: 1fr; }
+  .mav-page .mav-enquiry-form-shell { padding: 26px 21px; }
+  .mav-page .mav-enquiry-form-greeting { font-size: 2rem; margin-bottom: 30px; }
+  .mav-page .mav-institution-item,
+  .mav-page .mav-institution-item:not(:first-child),
+  .mav-page .mav-institution-item:nth-child(odd),
+  .mav-page .mav-institution-item:nth-child(even) { min-height: 180px; padding: 16px; }
+  .mav-page .mav-institution-wordmark { font-size: 1.35rem; }
+  .mav-page .mav-institution-logo { min-height: 60px; }
+  .mav-page .mav-institution-logo img { max-height: 58px; }
+  .mav-page .mav-institution-monogram { width: 54px; height: 54px; font-size: 1.25rem; }
+}
+
+
+@media (min-width: 801px) {
+
+    .mav-world-stage-art .mav-world-mobile-painting {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+
+        background-position: center center;
+        background-size: cover;
+        background-repeat: no-repeat;
+
+        opacity: 0.75;
+        z-index: 0;
+    }
+
+    .mav-world-stage-art > span,
+    .mav-world-stage-art > strong {
+        position: relative;
+        z-index: 2;
+    }
+
+    .mav-world-stage-art::before,
+    .mav-world-stage-art::after {
+        display: none;
+    }
+}
+
+
+/* ==========================================================
+   PHOTO ESSAY / ARTIST JOURNAL
+   Quiet magazine-style encounters. The original site remains intact.
+   These images are never hidden with opacity-based scroll triggers.
+   ========================================================== */
+.mav-page .mav-journal {
+  background: #f4f0e9;
+  color: #24221e;
+  padding: clamp(85px, 9vw, 150px) clamp(22px, 5.5vw, 110px) clamp(100px, 11vw, 175px);
+}
+.mav-page .mav-journal-heading {
+  max-width: 1380px;
+  margin: 0 auto clamp(45px, 5vw, 85px);
+}
+.mav-page .mav-journal-heading h2 {
+  max-width: 880px;
+  margin: 27px 0 22px;
+  font-family: var(--mav-serif);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 5.5vw, 6.4rem);
+  line-height: 1.02;
+  letter-spacing: -.028em;
+}
+.mav-page .mav-journal-heading h2 em { font-weight: 400; }
+.mav-page .mav-journal-heading p {
+  max-width: 560px;
+  color: #676057;
+  font-size: clamp(.87rem, 1.05vw, 1rem);
+  font-weight: 400;
+  line-height: 1.9;
+}
+.mav-page .mav-journal-composition {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .75fr);
+  gap: clamp(28px, 6.5vw, 125px);
+  align-items: start;
+  max-width: 1380px;
+  margin-inline: auto;
+}
+.mav-page .mav-journal-main-photo,
+.mav-page .mav-journal-aside-photo { min-width: 0; }
+.mav-page .mav-journal-main-photo { padding-top: 0; }
+.mav-page .mav-journal-aside { padding-top: clamp(25px, 9vw, 135px); }
+.mav-page .mav-journal-figure { margin: 0; }
+.mav-page .mav-journal-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(.85);
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: transform .8s cubic-bezier(.22,1,.36,1), filter .7s ease;
+}
+.mav-page .mav-journal-main-photo img { aspect-ratio: 4 / 5; }
+.mav-page .mav-journal-aside-photo img { aspect-ratio: 5 / 4; }
+@media (hover: hover) and (pointer: fine) {
+  .mav-page .mav-journal-figure:hover img { filter: saturate(1); transform: scale(1.012); }
+}
+.mav-page .mav-journal-figure figcaption {
+  margin-top: 15px;
+  font-size: .65rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #706b63;
+}
+.mav-page .mav-journal-quote { margin-top: clamp(60px, 8vw, 135px); }
+.mav-page .mav-journal-rule { display: block; width: 42px; height: 1px; background: #9a795e; margin-bottom: 26px; }
+.mav-page .mav-journal-quote blockquote {
+  font-family: var(--mav-serif);
+  font-size: clamp(2rem, 3.1vw, 3.7rem);
+  line-height: 1.27;
+  font-weight: 400;
+  color: #313027;
+}
+.mav-page .mav-journal-attribution {
+  display: block;
+  margin-top: 18px;
+  color: #8b7c6e;
+  font-family: var(--mav-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+}
+.mav-page .mav-journal-quote .mav-inline-link { margin-top: 50px; }
+
+/* Optional genuine gallery installation; visually quiet, no fake venue imagery. */
+.mav-page .mav-gallery-moment { position: relative; isolation: isolate; overflow: hidden; min-height: 390px; max-height: 770px; background: #24251f; }
+.mav-page .mav-gallery-moment img { display: block; width: 100%; max-height: 770px; min-height: 390px; object-fit: cover; object-position: center; }
+.mav-page .mav-gallery-moment::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(0,0,0,.68), transparent 53%); pointer-events: none; }
+.mav-page .mav-gallery-moment-caption { position: absolute; z-index: 2; bottom: clamp(32px, 5vw, 75px); left: clamp(22px, 5.5vw, 110px); right: 22px; color: #fffaf2; }
+.mav-page .mav-gallery-moment-caption span { display: block; margin-bottom: 15px; letter-spacing: .16em; font-size: .66rem; }
+.mav-page .mav-gallery-moment-caption p { font-family: var(--mav-serif); font-size: clamp(1.8rem, 3vw, 3.5rem); line-height: 1.1; }
+
+@media (max-width: 800px) {
+  .mav-page .mav-journal-composition { grid-template-columns: 1fr; gap: 25px; }
+  .mav-page .mav-journal-heading h2 { font-size: clamp(2.7rem, 9vw, 4.5rem); }
+  .mav-page .mav-journal-main-photo { width: min(100%, 570px); margin: 0 auto; }
+  .mav-page .mav-journal-aside { padding-top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 5vw, 55px); align-items: center; }
+  .mav-page .mav-journal-quote { margin-top: 0; }
+  .mav-page .mav-journal-quote blockquote { font-size: clamp(1.75rem, 4vw, 2.8rem); }
+  .mav-page .mav-journal-quote .mav-inline-link { margin-top: 30px; }
+}
+@media (max-width: 560px) {
+  .mav-page .mav-journal { padding-block: 72px 95px; }
+  .mav-page .mav-journal-heading { margin-bottom: 38px; }
+  .mav-page .mav-journal-heading h2 { font-size: clamp(2.5rem, 10vw, 3.6rem); }
+  .mav-page .mav-journal-aside { display: block; }
+  .mav-page .mav-journal-aside-photo { width: 79%; margin: 35px 0 0 auto; }
+  .mav-page .mav-journal-aside-photo img { aspect-ratio: 4 / 5; }
+  .mav-page .mav-journal-quote { max-width: 470px; margin: 70px 0 0; }
+  .mav-page .mav-journal-quote blockquote { font-size: clamp(2.2rem, 9vw, 3.2rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mav-page .mav-journal-figure img { transition: none !important; transform: none !important; }
+}
+
+
+/* ================================================================
+   OCT 2026 — RESTRAINED TYPE / 90SVH HERO / CENTERED MOBILE MEDIA
+   Only dimensions and alignment change. ORIGINAL COLORS UNCHANGED.
+   These declarations are placed last to override earlier media rules.
+   ================================================================ */
+.mav-page .mav-hero {
+  height: 90vh;
+  height: 90svh;
+  min-height: 0;
+}
+
+/* Reduce large chapter titles without losing the editorial hierarchy. */
+@media (min-width: 801px) {
+  .mav-page .mav-hero-title { font-size: clamp(3.2rem, 6.3vw, 6.4rem); }
+  .mav-page .mav-display-heading { font-size: clamp(2.9rem, 5.3vw, 5.5rem); }
+  .mav-page .mav-intro-lead { font-size: clamp(1.6rem, 2.05vw, 2.5rem); }
+  .mav-page .mav-journal-heading h2 { font-size: clamp(2.5rem, 4.45vw, 5rem); }
+  .mav-page .mav-art-interlude-copy h2 { font-size: clamp(3.1rem, 6.1vw, 6.2rem); }
+  .mav-page .mav-practice-top h2 { font-size: clamp(3rem, 5.8vw, 5.9rem); }
+  .mav-page .mav-idea-title { font-size: clamp(3.5rem, 7.1vw, 7.1rem); }
+  .mav-page .mav-world-intro h2 { font-size: clamp(3.3rem, 7.1vw, 7.5rem); }
+  .mav-page .mav-world-stage-art strong { font-size: clamp(3rem, 6.5vw, 6.8rem); }
+  .mav-page .mav-origin h2 { font-size: clamp(3.2rem, 6.35vw, 6.5rem); }
+  .mav-page .mav-institutions-heading { font-size: clamp(2.5rem, 4.4vw, 5.1rem); }
+  .mav-page .mav-enquiry-intro h2 { font-size: clamp(2.6rem, 4.5vw, 4.9rem); }
+  .mav-page .mav-house-content h2 { font-size: clamp(2.65rem, 4.5vw, 5.1rem); }
+  .mav-page .mav-outro h2 { font-size: clamp(3.1rem, 6.15vw, 6.6rem); }
+  .mav-page .mav-journal-quote blockquote { font-size: clamp(1.9rem, 2.7vw, 3rem); }
+}
+
+/* Phones: all framed imagery is centered and spans 90–98% of the screen.
+   Full-bleed hero video and closing background remain cinematic by design. */
+@media (max-width: 600px) {
+  .mav-page .mav-hero { height: 90vh; height: 90svh; min-height: 0; }
+  .mav-page .mav-hero-title { font-size: clamp(2.6rem, 10.5vw, 3.65rem); }
+  .mav-page .mav-hero-title span:last-child { font-size: clamp(2.6rem, 10.5vw, 3.65rem); }
+  .mav-page .mav-hero-title span:first-child { font-size: clamp(1.2rem, 5.2vw, 1.75rem); }
+  .mav-page .mav-display-heading { font-size: clamp(2.65rem, 10vw, 4.25rem); margin-bottom: 38px !important; }
+  .mav-page .mav-intro-lead { font-size: clamp(1.65rem, 5.6vw, 2rem); }
+  .mav-page .mav-journal-heading h2 { font-size: clamp(2.2rem, 8.1vw, 3rem); }
+  .mav-page .mav-art-interlude-copy h2 { font-size: clamp(2.5rem, 8.6vw, 3.8rem); }
+  .mav-page .mav-practice-top h2 { font-size: clamp(2.6rem, 8.9vw, 3.8rem); }
+  .mav-page .mav-practice-text p { font-size: clamp(1.65rem, 6.8vw, 2.35rem); }
+  .mav-page .mav-idea-title { font-size: clamp(3.2rem, 10.2vw, 4.3rem); margin: 80px 0 40px !important; }
+  .mav-page .mav-world-intro h2 { font-size: clamp(3rem, 10.5vw, 4.9rem); }
+  .mav-page .mav-origin h2 { font-size: clamp(2.8rem, 9.1vw, 4.4rem); }
+  .mav-page .mav-origin-content blockquote { font-size: clamp(2.25rem, 8.1vw, 3.15rem); }
+  .mav-page .mav-institutions-heading { font-size: clamp(2.2rem, 7.8vw, 3.25rem); }
+  .mav-page .mav-enquiry-intro h2 { font-size: clamp(2.35rem, 7.5vw, 3.4rem); }
+  .mav-page .mav-house-content h2 { font-size: clamp(2.7rem, 8vw, 4rem); }
+  .mav-page .mav-outro h2 { font-size: clamp(3rem, 9vw, 4.4rem); }
+  .mav-page .mav-journal-quote blockquote { font-size: clamp(1.9rem, 7.5vw, 2.6rem); }
+
+  /* Use viewport-relative dimensions so 94–96% really means phone width,
+     not 94% of a section already padded by 22px. */
+  .mav-page .mav-portrait-wrap {
+    width: 94vw;
+    max-width: 94vw;
+    margin: 26px 0 0 calc(50% - 47vw);
+    justify-self: auto;
+  }
+  .mav-page .mav-portrait-image { width: 100%; margin-inline: auto; }
+  .mav-page .mav-image-credit { text-align: center; }
+
+  .mav-page .mav-journal-composition {
+    width: 94vw;
+    max-width: 94vw;
+    margin-inline: calc(50% - 47vw);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mav-page .mav-journal-main-photo,
+  .mav-page .mav-journal-aside,
+  .mav-page .mav-journal-aside-photo,
+  .mav-page .mav-journal-figure { width: 100%; max-width: 100%; margin-inline: auto; }
+  .mav-page .mav-journal-aside-photo { margin-top: 32px; }
+  .mav-page .mav-journal-figure img { width: 100%; object-position: center center; }
+
+  .mav-page .mav-practice-composition {
+    width: 94vw;
+    max-width: 94vw;
+    margin-inline: calc(50% - 47vw);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mav-page .mav-practice-image-one,
+  .mav-page .mav-practice-image-two { width: 100%; max-width: 100%; margin-inline: auto; }
+  .mav-page .mav-practice-image-one img,
+  .mav-page .mav-practice-image-two img { width: 100%; object-position: center center; }
+  .mav-page .mav-practice-text { padding-inline: 5px; }
+
+  .mav-page .mav-world-stage { width: 94vw; max-width: 94vw; margin-inline: auto; }
+  .mav-page .mav-world-stage > img,
+  .mav-page .mav-world-mobile-painting { object-position: center center; background-position: center center; }
+
+  .mav-page .mav-art-interlude {
+    width: 96vw;
+    max-width: 96vw;
+    margin-inline: auto;
+  }
+  .mav-page .mav-art-interlude-image { object-position: center center; }
+  .mav-page .mav-gallery-moment {
+    width: 96vw;
+    max-width: 96vw;
+    margin-inline: auto;
+  }
+  .mav-page .mav-gallery-moment img { object-position: center center; }
+  .mav-page .mav-house-image {
+    width: 96vw;
+    max-width: 96vw;
+    margin-inline: auto;
+  }
+  .mav-page .mav-house-image img { object-position: center center; }
+  .mav-page .mav-film-video-wrap {
+    width: 94vw;
+    max-width: 94vw;
+    margin-inline: calc(50% - 47vw);
+  }
+  .mav-page .mav-outro-media img,
+  .mav-page .mav-hero-video { object-position: center center; }
+}
+
+
+/* ========================================================================
+   MEET ANJAAN — SPATIAL GALLERY / EDITORIAL DEPTH
+   Foundation retained: the original cream / charcoal / muted-gold palette.
+   Effects are deliberately slow and low-amplitude; no game-style spinning.
+   ======================================================================== */
+.mav-page .mav-hero-media {
+  /* Slight overscan masks the edge during the gentle scroll parallax. */
+  inset: -4% -2% -12%;
+  height: auto;
+  will-change: transform;
+}
+
+.mav-page .mav-spatial-gallery {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(75px, 8vw, 135px) clamp(22px, 5.5vw, 110px) clamp(80px, 8vw, 135px);
+  background: #eae6de;
+  color: #252421;
+  overflow: hidden;
+}
+.mav-page .mav-spatial-top,
+.mav-page .mav-spatial-bottom,
+.mav-page .mav-spatial-scene { max-width: 1390px; margin-inline: auto; }
+.mav-page .mav-spatial-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .65fr);
+  align-items: end;
+  gap: clamp(20px, 5vw, 100px);
+  margin-top: 28px;
+}
+.mav-page .mav-spatial-heading h2 {
+  max-width: 810px;
+  font-family: var(--mav-serif);
+  font-size: clamp(2.5rem, 4.4vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -.025em;
+}
+.mav-page .mav-spatial-heading h2 em { font-weight: 400; }
+.mav-page .mav-spatial-heading p {
+  max-width: 390px;
+  font-size: .91rem;
+  line-height: 1.85;
+  color: #625d56;
+}
+.mav-page .mav-spatial-scene {
+  display: grid;
+  grid-template-columns: .9fr 1.15fr .87fr;
+  gap: clamp(20px, 3.6vw, 65px);
+  align-items: center;
+  margin-top: clamp(75px, 10vw, 160px);
+  margin-bottom: clamp(55px, 7vw, 105px);
+  perspective: 1350px;
+  transform-style: preserve-3d;
+}
+.mav-page .mav-spatial-card {
+  min-width: 0;
+  width: 100%;
+  position: relative;
+  margin: 0;
+  transform-style: preserve-3d;
+  transition: transform .65s cubic-bezier(.2,.8,.2,1);
+}
+.mav-page .mav-spatial-card--left { transform: translateY(23px) rotateY(5deg); }
+.mav-page .mav-spatial-card--center { transform: translateY(-35px) translateZ(65px); z-index: 2; }
+.mav-page .mav-spatial-card--right { transform: translateY(47px) rotateY(-5deg); }
+.mav-page .mav-spatial-card-moving { transform-style: preserve-3d; }
+.mav-page .mav-spatial-artwork {
+  position: relative;
+  background: #d7d2c8;
+  padding: clamp(6px, .65vw, 10px);
+  box-shadow: 0 25px 45px rgba(20,20,16,.17), 0 6px 16px rgba(20,20,16,.09);
+  transition: box-shadow .55s ease;
+}
+.mav-page .mav-spatial-artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 570px;
+  object-fit: contain;
+  object-position: center;
+  opacity: 1;
+  visibility: visible;
+}
+.mav-page .mav-spatial-card figcaption {
+  margin-top: 20px;
+  color: #69635c;
+  font-size: .61rem;
+  font-weight: 600;
+  letter-spacing: .19em;
+}
+.mav-page .mav-spatial-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.mav-page .mav-spatial-bottom > span { font-size: .61rem; letter-spacing: .17em; color: #69645d; }
+@media (min-width: 801px) and (hover: hover) and (pointer: fine) {
+  .mav-page .mav-spatial-card--left:hover { transform: translateY(12px) rotateY(0) rotateX(1deg) translateZ(30px); }
+  .mav-page .mav-spatial-card--center:hover { transform: translateY(-42px) translateZ(85px) rotateX(1deg); }
+  .mav-page .mav-spatial-card--right:hover { transform: translateY(35px) rotateY(0) rotateX(1deg) translateZ(30px); }
+  .mav-page .mav-spatial-card:hover .mav-spatial-artwork {
+    box-shadow: 0 40px 55px rgba(20,20,16,.19), 0 8px 25px rgba(20,20,16,.1);
+  }
+  .mav-page .mav-portrait-wrap { perspective: 1100px; }
+  .mav-page .mav-portrait-image {
+    transform-origin: center;
+    transition: transform .8s cubic-bezier(.19,1,.22,1), box-shadow .8s ease;
+  }
+  .mav-page .mav-portrait-wrap:hover .mav-portrait-image {
+    transform: rotateY(-3deg) rotateX(1deg) translateZ(8px);
+    box-shadow: 18px 24px 40px rgba(16,17,14,.16);
+  }
+  .mav-page .mav-journal-figure { perspective: 1100px; }
+  .mav-page .mav-journal-figure img { transition: transform .8s ease, filter .7s ease; }
+}
+@media (max-width: 800px) {
+  .mav-page .mav-hero-media { inset: -3% 0 -9%; }
+  .mav-page .mav-spatial-heading { grid-template-columns: 1fr; gap: 18px; }
+  .mav-page .mav-spatial-scene {
+    perspective: none;
+    transform-style: flat;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+    margin-top: 65px;
+  }
+  .mav-page .mav-spatial-card,
+  .mav-page .mav-spatial-card--left,
+  .mav-page .mav-spatial-card--center,
+  .mav-page .mav-spatial-card--right {
+    transform: none;
+  }
+}
+@media (max-width: 600px) {
+  .mav-page .mav-spatial-gallery { padding: 74px 0 86px; }
+  .mav-page .mav-spatial-top,
+  .mav-page .mav-spatial-bottom { width: 94vw; margin-inline: auto; }
+  .mav-page .mav-spatial-heading h2 { font-size: clamp(2.65rem, 9vw, 3.75rem); }
+  .mav-page .mav-spatial-scene {
+    width: 94vw;
+    max-width: 94vw;
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    margin: 55px auto 60px;
+  }
+  .mav-page .mav-spatial-card { width: 100%; margin: 0 auto; }
+  .mav-page .mav-spatial-artwork { padding: 7px; box-shadow: 0 12px 24px rgba(20,20,16,.13); }
+  .mav-page .mav-spatial-artwork img {
+    width: 100%; height: auto; max-height: none; aspect-ratio: auto; object-fit: contain; object-position: center;
+  }
+  /* Mobile keeps the gallery simple and still while scrolling. */
+  .mav-page .mav-spatial-card-moving { transform: none !important; }
+  .mav-page .mav-spatial-bottom { align-items: flex-start; flex-direction: column; gap: 20px; }
+  .mav-page .mav-spatial-card figcaption { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mav-page .mav-hero-media { will-change: auto; }
+  .mav-page .mav-spatial-card,
+  .mav-page .mav-spatial-artwork,
+  .mav-page .mav-portrait-image { transform: none !important; transition: none !important; }
+}
+
+
+/* ========================================================================
+   REFINED ARTIST JOURNAL — fine-art magazine spread
+   The photos are smaller, composed with deliberate breathing room and
+   never dependent on animation for visibility. No global layout changes.
+   ======================================================================== */
+.mav-page .mav-journal {
+  padding-block: clamp(78px, 7vw, 120px) clamp(85px, 8vw, 138px);
+}
+.mav-page .mav-journal-heading {
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .65fr);
+  align-items: end;
+  column-gap: clamp(38px, 6vw, 110px);
+  padding-bottom: clamp(24px, 3vw, 45px);
+  margin-bottom: clamp(43px, 5.6vw, 79px);
+  border-bottom: 1px solid rgba(39, 36, 31, .18);
+}
+.mav-page .mav-journal-heading-main { min-width: 0; }
+.mav-page .mav-journal-heading h2 {
+  max-width: 675px;
+  margin: 23px 0 0;
+  font-size: clamp(2.65rem, 4.15vw, 4.6rem);
+  letter-spacing: -.03em;
+  line-height: 1.035;
+}
+.mav-page .mav-journal-heading-deck {
+  min-width: 0;
+  padding-bottom: 5px;
+}
+.mav-page .mav-journal-heading-deck p {
+  margin: 0;
+  max-width: 325px;
+  font-size: clamp(.86rem, 1vw, .95rem);
+  line-height: 1.9;
+  color: #666058;
+}
+.mav-page .mav-journal-composition {
+  max-width: 1110px;
+  width: 100%;
+  grid-template-columns: minmax(0, 465px) minmax(0, 340px);
+  justify-content: space-between;
+  gap: clamp(40px, 6.5vw, 125px);
+  align-items: start;
+}
+.mav-page .mav-journal-main-photo {
+  padding-top: 0;
+  max-width: 465px;
+  width: 100%;
+}
+.mav-page .mav-journal-main-photo .mav-journal-figure { width: 100%; }
+.mav-page .mav-journal-main-photo .mav-journal-figure img {
+  width: 100%;
+  height: auto;
+  max-height: 490px;
+  aspect-ratio: 1 / 1.06;
+  object-fit: cover;
+  object-position: center;
+}
+.mav-page .mav-journal-aside {
+  min-width: 0;
+  padding-top: clamp(28px, 5vw, 85px);
+}
+.mav-page .mav-journal-aside-photo,
+.mav-page .mav-journal-aside-photo .mav-journal-figure { width: 100%; max-width: 340px; }
+.mav-page .mav-journal-aside-photo .mav-journal-figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: center;
+}
+.mav-page .mav-journal-figure img {
+  filter: saturate(.92);
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.mav-page .mav-journal-figure figcaption {
+  margin-top: 13px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(39, 36, 31, .16);
+  font-size: .59rem;
+  font-weight: 600;
+  letter-spacing: .15em;
+}
+.mav-page .mav-journal-quote {
+  margin-top: clamp(42px, 5vw, 73px);
+  padding-left: 19px;
+  border-left: 1px solid #b59d85;
+}
+.mav-page .mav-journal-quote-label {
+  display: block;
+  margin-bottom: 17px;
+  color: #777068;
+  font-size: .59rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.mav-page .mav-journal-quote blockquote {
+  font-size: clamp(1.95rem, 2.65vw, 2.85rem);
+  line-height: 1.22;
+  color: #312c28;
+}
+.mav-page .mav-journal-attribution {
+  margin-top: 15px;
+  font-size: 1.02rem;
+}
+.mav-page .mav-journal-quote .mav-inline-link { margin-top: 32px; }
+
+@media (max-width: 800px) {
+  .mav-page .mav-journal-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    max-width: 610px;
+  }
+  .mav-page .mav-journal-heading-deck p { max-width: 500px; }
+  .mav-page .mav-journal-composition {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 610px;
+    gap: 35px;
+    justify-items: center;
+  }
+  .mav-page .mav-journal-main-photo,
+  .mav-page .mav-journal-main-photo .mav-journal-figure,
+  .mav-page .mav-journal-aside,
+  .mav-page .mav-journal-aside-photo,
+  .mav-page .mav-journal-aside-photo .mav-journal-figure {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  .mav-page .mav-journal-aside {
+    padding-top: 0;
+    display: block;
+  }
+  .mav-page .mav-journal-quote { margin-top: 45px; max-width: 500px; }
+}
+
+@media (max-width: 600px) {
+  .mav-page .mav-journal { padding-block: 76px 94px; }
+  .mav-page .mav-journal-heading { margin-bottom: 37px; }
+  .mav-page .mav-journal-heading h2 {
+    font-size: clamp(2.1rem, 8vw, 3rem);
+    line-height: 1.08;
+  }
+  .mav-page .mav-journal-heading-deck p { font-size: .87rem; }
+  .mav-page .mav-journal-composition {
+    width: 94vw;
+    max-width: 94vw;
+    margin-inline: calc(50% - 47vw);
+    gap: 34px;
+  }
+  .mav-page .mav-journal-main-photo,
+  .mav-page .mav-journal-aside,
+  .mav-page .mav-journal-aside-photo,
+  .mav-page .mav-journal-main-photo .mav-journal-figure,
+  .mav-page .mav-journal-aside-photo .mav-journal-figure {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  .mav-page .mav-journal-main-photo .mav-journal-figure img,
+  .mav-page .mav-journal-aside-photo .mav-journal-figure img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+  .mav-page .mav-journal-aside-photo { margin-top: 0; }
+  .mav-page .mav-journal-quote { margin: 42px auto 0; width: calc(100% - 14px); }
+  .mav-page .mav-journal-quote blockquote { font-size: clamp(1.9rem, 7vw, 2.4rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mav-page .mav-journal-figure img { transform: none !important; transition: none !important; }
+}
+
+/* ========================================================================
+   THE ARTIST IN HIS WORLD — SCROLL-REACTIVE EDITORIAL PHOTO SCENE
+   Photograph planes drift in opposing directions while scrolling.
+   The original site palette, other chapters, and content are untouched.
+   ======================================================================== */
+.mav-page .mav-journal--dimensional {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(85px, 8.5vw, 132px) clamp(22px, 5.4vw, 110px) clamp(80px, 8.5vw, 125px);
+  color: #f2ece3;
+  background: #161c19;
+  display: none;
+}
+.mav-page .mav-journal--dimensional::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 73% 52%, rgba(167, 145, 107, .13), transparent 37%),
+    radial-gradient(ellipse at 8% 86%, rgba(96, 113, 99, .12), transparent 36%);
+}
+.mav-page .mav-journal-idea-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1310px;
+  margin: 0 auto;
+}
+.mav-page .mav-journal-idea-header,
+.mav-page .mav-journal-dimensional-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.mav-page .mav-journal-idea-header > span:last-child,
+.mav-page .mav-journal-dimensional-footer {
+  font: 600 .56rem/1.7 var(--mav-body);
+  letter-spacing: .16em;
+  color: #b2b6af;
+}
+.mav-page .mav-journal-idea-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(235px, .63fr);
+  gap: clamp(36px, 7vw, 120px);
+  align-items: end;
+  margin: clamp(62px, 6.8vw, 104px) 0 clamp(40px, 4vw, 58px);
+}
+.mav-page .mav-journal-idea-title {
+  max-width: 930px;
+  font-family: var(--mav-display);
+  font-size: clamp(2.9rem, 5.25vw, 5.9rem);
+  font-weight: 400;
+  letter-spacing: -.02em;
+  line-height: .98;
+  color: #f3ede2;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.mav-page .mav-journal-idea-title span { display: block; padding-top: 8px; }
+.mav-page .mav-journal-idea-title em {
+  font: italic 400 1.02em/.95 var(--mav-serif);
+  letter-spacing: -.025em;
+  text-transform: none;
+}
+.mav-page .mav-journal-idea-heading-rule {
+  height: 1px;
+  width: min(340px, 70%);
+  margin-top: clamp(25px, 3vw, 42px);
+  background: rgba(209, 191, 166, .15);
+}
+.mav-page .mav-journal-idea-heading-rule span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: #c6a57a;
+}
+.mav-page .mav-journal-idea-description { max-width: 320px; }
+.mav-page .mav-journal-idea-description p {
+  color: #c4c7bf;
+  font: 400 .87rem/1.95 var(--mav-body);
+}
+/* The photographic scene uses relative layers, not fixed backgrounds.
+   Photo sizes are intentionally restrained, so both remain visible. */
+.mav-page .mav-journal-dimensional-scene {
+  position: relative;
+  min-height: 645px;
+  max-width: 1210px;
+  margin: 0 auto;
+  perspective: 1200px;
+  perspective-origin: 50% 44%;
+}
+.mav-page .mav-journal-dimensional-orbit {
+  position: absolute;
+  top: 12%;
+  left: 33%;
+  width: 57%;
+  height: 74%;
+  border: 1px solid rgba(215, 197, 169, .13);
+  border-radius: 50%;
+  transform: rotate(-28deg);
+  pointer-events: none;
+}
+.mav-page .mav-journal-dimensional-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 9% 9%;
+  border: 1px solid rgba(215, 197, 169, .06);
+  border-radius: 50%;
+}
+.mav-page .mav-journal-dimensional-trace {
+  position: absolute;
+  z-index: 0;
+  left: 43%;
+  top: 24%;
+  width: 1px;
+  height: 52%;
+  background: rgba(201, 168, 123, .13);
+  pointer-events: none;
+}
+.mav-page .mav-journal-dimensional-trace span {
+  display: block;
+  width: 1px;
+  height: 100%;
+  transform-origin: center top;
+  background: #b79b77;
+}
+.mav-page .mav-journal-dimensional-photo {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.mav-page .mav-journal-dimensional-photo--exhibition {
+  top: 10%;
+  left: 4%;
+  width: min(35%, 398px);
+}
+.mav-page .mav-journal-dimensional-photo--studio {
+  top: 27%;
+  right: 4.5%;
+  width: min(28%, 305px);
+}
+.mav-page .mav-journal-dimensional-image {
+  position: relative;
+  display: block;
+  padding: 8px;
+  border: 1px solid rgba(234, 221, 198, .30);
+  background: #292b28;
+  box-shadow: 0 24px 70px rgba(4, 9, 7, .24);
+}
+.mav-page .mav-journal-dimensional-image::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(245, 237, 220, .14);
+}
+.mav-page .mav-journal-dimensional-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 390px;
+  object-fit: contain;
+  object-position: center;
+  filter: saturate(.91);
+  transition: filter .65s ease, transform .75s cubic-bezier(.22, 1, .36, 1);
+}
+.mav-page .mav-journal-dimensional-photo--studio img { max-height: 310px; }
+.mav-page .mav-journal-dimensional-photo figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 17px;
+  color: #e1d7c9;
+  font-family: var(--mav-body);
+}
+.mav-page .mav-journal-dimensional-photo figcaption span {
+  color: #c6a57a;
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+.mav-page .mav-journal-dimensional-photo figcaption small {
+  font-size: .69rem;
+  letter-spacing: .02em;
+  color: #b9beb6;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mav-page .mav-journal-dimensional-photo:hover img {
+    filter: saturate(1);
+    transform: scale(1.018);
+  }
+}
+.mav-page .mav-journal-dimensional-thought {
+  position: absolute;
+  z-index: 3;
+  top: 55%;
+  left: 41.5%;
+  width: min(25%, 305px);
+  padding-left: 28px;
+  border-left: 1px solid rgba(198, 165, 122, .8);
+}
+.mav-page .mav-journal-dimensional-thought-label {
+  display: block;
+  color: #c6a57a;
+  font: 700 .59rem/1.5 var(--mav-body);
+  letter-spacing: .17em;
+  margin-bottom: 18px;
+}
+.mav-page .mav-journal-dimensional-thought blockquote {
+  color: #f2e9dd;
+  font: 400 clamp(1.55rem, 2.25vw, 2.35rem)/1.65 'Noto Serif Devanagari', Georgia, serif;
+}
+.mav-page .mav-journal-dimensional-signature {
+  display: block;
+  margin-top: 11px;
+  color: #c2b7a7;
+  font: italic 400 1.35rem/1.4 var(--mav-serif);
+}
+.mav-page .mav-journal-dimensional-thought .mav-inline-link {
+  margin-top: 29px;
+  color: #e7dcca;
+}
+.mav-page .mav-journal-dimensional-footer {
+  padding-top: 21px;
+  border-top: 1px solid rgba(226, 216, 200, .15);
+  font-size: .56rem;
+}
+@media (min-width: 851px) and (max-width: 1120px) {
+  .mav-page .mav-journal-dimensional-scene { min-height: 580px; }
+  .mav-page .mav-journal-dimensional-photo--exhibition { left: 0; width: 39%; }
+  .mav-page .mav-journal-dimensional-photo--studio { right: 0; width: 28%; }
+  .mav-page .mav-journal-dimensional-thought { left: 41%; width: 29%; }
+}
+/* Mobile is a real layout, not a transformed desktop collage.
+   Both images occupy 94vw, are centered, and never cropped. */
+@media (max-width: 850px) {
+  .mav-page .mav-journal--dimensional { padding: 78px 0 88px; }
+  .mav-page .mav-journal-idea-header,
+  .mav-page .mav-journal-idea-lead,
+  .mav-page .mav-journal-dimensional-footer { width: 92%; margin-inline: auto; }
+  .mav-page .mav-journal-idea-header > span:last-child { display: none; }
+  .mav-page .mav-journal-idea-lead {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 55px;
+    margin-bottom: 55px;
+  }
+  .mav-page .mav-journal-idea-title { font-size: clamp(2.5rem, 8vw, 4.5rem); }
+  .mav-page .mav-journal-idea-description { max-width: 570px; }
+  .mav-page .mav-journal-dimensional-scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 38px;
+    width: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    perspective: none;
+  }
+  .mav-page .mav-journal-dimensional-orbit,
+  .mav-page .mav-journal-dimensional-trace { display: none; }
+  .mav-page .mav-journal-dimensional-photo,
+  .mav-page .mav-journal-dimensional-photo--exhibition,
+  .mav-page .mav-journal-dimensional-photo--studio {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: 94vw;
+    max-width: 94vw;
+    margin: 0 auto;
+    rotate: none;
+  }
+  .mav-page .mav-journal-dimensional-image { padding: 6px; }
+  .mav-page .mav-journal-dimensional-image img,
+  .mav-page .mav-journal-dimensional-photo--studio img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+  }
+  .mav-page .mav-journal-dimensional-thought {
+    position: relative;
+    top: auto;
+    left: auto;
+    order: 3;
+    width: 92vw;
+    max-width: 600px;
+    margin: 6px auto 0;
+    padding-left: 20px;
+  }
+  .mav-page .mav-journal-dimensional-footer { margin-top: 58px; }
+}
+@media (max-width: 480px) {
+  .mav-page .mav-journal-idea-title { font-size: clamp(2.35rem, 9.3vw, 3.25rem); }
+  .mav-page .mav-journal-idea-description p { font-size: .86rem; }
+  .mav-page .mav-journal-dimensional-thought blockquote { font-size: clamp(1.6rem, 6.3vw, 2.05rem); }
+  .mav-page .mav-journal-dimensional-thought .mav-inline-link { gap: 18px; font-size: .59rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mav-page .mav-journal-dimensional-photo { will-change: auto; }
+  .mav-page .mav-journal-dimensional-image img { transition: none !important; transform: none !important; }
+  .mav-page .mav-journal-idea-heading-rule > span,
+  .mav-page .mav-journal-dimensional-trace > span { transform: none !important; }
+}
+
+
+
+/* ============================================================================
+   TYPOGRAPHY & SPACING ONLY — compact editorial rhythm, October 2026
+   This final layer intentionally makes NO colour, alignment, image, animation,
+   component, or layout-structure changes. Hero height remains 90svh.
+   ============================================================================ */
+
+/* Air between lines, rather than tightly colliding ascenders/descenders. */
+.mav-page .mav-hero-title,
+.mav-page .mav-display-heading,
+.mav-page .mav-art-interlude-copy h2,
+.mav-page .mav-practice-top h2,
+.mav-page .mav-idea-title,
+.mav-page .mav-world-intro h2,
+.mav-page .mav-origin h2,
+.mav-page .mav-house-content h2,
+.mav-page .mav-outro h2,
+.mav-page .mav-journal-idea-title {
+  line-height: 1.13;
+}
+.mav-page .mav-display-heading em,
+.mav-page .mav-journal-idea-title em { line-height: inherit; }
+.mav-page .mav-body-copy,
+.mav-page .mav-idea-description p,
+.mav-page .mav-origin-content > p,
+.mav-page .mav-house-content p,
+.mav-page .mav-enquiry-intro > p { line-height: 1.75; }
+
+/* Desktop/laptop: headings are editorial, no longer poster-sized. */
+@media (min-width: 851px) {
+  .mav-page .mav-hero-title { font-size: clamp(2.95rem, 5.3vw, 5.6rem); }
+  .mav-page .mav-display-heading { font-size: clamp(2.4rem, 4.25vw, 4.45rem); margin-bottom: clamp(17px, 2.3vw, 30px) !important; }
+  .mav-page .mav-intro-lead { font-size: clamp(1.45rem, 1.85vw, 2.2rem); line-height: 1.2; }
+  .mav-page .mav-journal-idea-title { font-size: clamp(2.45rem, 4.25vw, 4.45rem); }
+  .mav-page .mav-art-interlude-copy h2 { font-size: clamp(2.6rem, 5vw, 5.2rem); }
+  .mav-page .mav-practice-top h2 { font-size: clamp(2.5rem, 4.8vw, 4.8rem); }
+  .mav-page .mav-practice-text p { font-size: clamp(1.5rem, 1.85vw, 2.1rem); }
+  .mav-page .mav-spatial-heading h2 { font-size: clamp(2.25rem, 3.6vw, 3.6rem); line-height: 1.17; }
+  .mav-page .mav-idea-title { font-size: clamp(2.9rem, 5.7vw, 5.9rem); }
+  .mav-page .mav-idea-philosophy p { font-size: clamp(2.1rem, 3.45vw, 3.6rem); }
+  .mav-page .mav-idea-description h3 { font-size: clamp(1.65rem, 2.3vw, 2.6rem); }
+  .mav-page .mav-world-intro h2 { font-size: clamp(2.75rem, 5.7vw, 5.7rem); }
+  .mav-page .mav-world-stage-art strong { font-size: clamp(2.8rem, 5.5vw, 5.9rem); line-height: 1.08; }
+  .mav-page .mav-world-end p { font-size: clamp(1.35rem, 1.68vw, 1.7rem); line-height: 1.45; }
+  .mav-page .mav-origin h2 { font-size: clamp(2.65rem, 5.1vw, 5.1rem); }
+  .mav-page .mav-origin-content blockquote { font-size: clamp(1.9rem, 2.75vw, 3.1rem); line-height: 1.23; }
+  .mav-page .mav-institutions-heading { font-size: clamp(2.3rem, 3.9vw, 4.1rem); line-height: 1.15; }
+  .mav-page .mav-enquiry-intro h2 { font-size: clamp(2.35rem, 3.7vw, 3.95rem); line-height: 1.16; }
+  .mav-page .mav-house-content h2 { font-size: clamp(2.35rem, 3.8vw, 3.95rem); }
+  .mav-page .mav-outro h2 { font-size: clamp(2.6rem, 5.05vw, 5.3rem); }
+  .mav-page .mav-gallery-moment-caption p { font-size: clamp(1.65rem, 2.5vw, 2.7rem); }
+  .mav-page .mav-intro-sideword { font-size: clamp(4.5rem, 8.5vw, 10rem); }
+  .mav-page .mav-journal-dimensional-thought blockquote { font-size: clamp(1.4rem, 1.85vw, 1.95rem); }
+}
+
+/* More considered vertical rhythm across chapters, without flattening images. */
+.mav-page .mav-intro { padding-top: clamp(66px, 7vw, 112px); padding-bottom: clamp(73px, 8vw, 120px); }
+.mav-page .mav-intro-topline { margin-bottom: clamp(27px, 3.3vw, 48px); }
+.mav-page .mav-intro-words .mav-body-copy { margin-bottom: 13px; }
+.mav-page .mav-portrait-wrap { margin-top: 35px; }
+.mav-page .mav-journal--dimensional { padding-top: clamp(64px, 6.6vw, 98px); padding-bottom: clamp(65px, 7vw, 100px); }
+.mav-page .mav-journal-idea-lead { margin-top: clamp(38px, 4.1vw, 65px); margin-bottom: clamp(27px, 3.15vw, 48px); gap: clamp(26px, 4.5vw, 85px); }
+.mav-page .mav-journal-idea-title span { padding-top: 2px; }
+.mav-page .mav-journal-idea-heading-rule { margin-top: clamp(15px, 2vw, 27px); }
+.mav-page .mav-journal-dimensional-footer { margin-top: 0; }
+.mav-page .mav-art-interlude { min-height: min(770px, 85svh); }
+.mav-page .mav-art-interlude-copy { padding-block: clamp(36px, 5.5vw, 88px); }
+.mav-page .mav-art-interlude-copy h2 { margin-top: 18px; margin-bottom: 15px; }
+.mav-page .mav-practice { padding-top: clamp(73px, 8vw, 127px); padding-bottom: clamp(77px, 9vw, 139px); }
+.mav-page .mav-practice-top { margin-bottom: clamp(36px, 4.8vw, 75px); }
+.mav-page .mav-practice-top h2 { margin-top: 17px; }
+.mav-page .mav-practice-text { padding-top: clamp(30px, 5vw, 80px); }
+.mav-page .mav-practice-text p { margin-top: 22px; margin-bottom: 20px; line-height: 1.33; }
+.mav-page .mav-project-note { margin-top: clamp(35px, 4.6vw, 74px); padding-top: clamp(18px, 2vw, 30px); }
+.mav-page .mav-spatial-gallery { padding-top: clamp(61px, 6.5vw, 103px); padding-bottom: clamp(65px, 7vw, 111px); }
+.mav-page .mav-spatial-heading { margin-top: 19px; }
+.mav-page .mav-spatial-scene { margin-top: clamp(42px, 5.5vw, 92px); margin-bottom: clamp(32px, 4.3vw, 70px); }
+.mav-page .mav-idea { min-height: 0; padding-top: clamp(68px, 6.8vw, 108px); padding-bottom: clamp(72px, 7vw, 110px); }
+.mav-page .mav-idea-title { margin: clamp(36px, 4.3vw, 69px) 0 clamp(28px, 3vw, 45px) !important; }
+.mav-page .mav-idea-description h3 { margin-bottom: 16px; }
+.mav-page .mav-idea-description p { margin-bottom: 13px; }
+.mav-page .mav-world { padding-top: clamp(68px, 7.2vw, 116px); padding-bottom: clamp(72px, 8vw, 125px); }
+.mav-page .mav-world-intro h2 { margin-top: 20px; margin-bottom: clamp(33px, 4vw, 63px); }
+.mav-page .mav-world-end { margin-top: clamp(37px, 4vw, 64px); }
+.mav-page .mav-world-end p { margin-bottom: 19px; }
+.mav-page .mav-origin { padding-top: clamp(72px, 8vw, 129px); padding-bottom: clamp(75px, 8vw, 125px); }
+.mav-page .mav-origin h2 { margin-top: 30px; margin-bottom: 34px; }
+.mav-page .mav-origin-content { gap: 7%; }
+.mav-page .mav-film { padding-block: clamp(65px, 7vw, 95px); }
+.mav-page .mav-institutions { padding-top: clamp(66px, 7vw, 111px); padding-bottom: clamp(68px, 7vw, 109px); }
+.mav-page .mav-institutions-heading { margin-top: 19px !important; margin-bottom: 17px !important; }
+.mav-page .mav-institutions-group { margin-top: clamp(36px, 4.2vw, 65px); }
+.mav-page .mav-institutions-group--association { margin-top: clamp(32px, 3.8vw, 57px); }
+.mav-page .mav-enquiry { padding-top: clamp(68px, 7vw, 115px); padding-bottom: clamp(70px, 7.5vw, 121px); }
+.mav-page .mav-enquiry-intro h2 { margin-top: 24px; margin-bottom: 20px; }
+.mav-page .mav-enquiry-small { margin-top: 28px; }
+.mav-page .mav-enquiry-form-greeting { margin-top: 17px; margin-bottom: 25px; }
+.mav-page .mav-enquiry-form { gap: 20px; }
+.mav-page .mav-house-content { padding-top: clamp(52px, 5.5vw, 90px); padding-bottom: clamp(52px, 5.5vw, 90px); }
+.mav-page .mav-house-content h2 { margin-top: 24px; margin-bottom: 21px; }
+.mav-page .mav-outro { min-height: 550px; padding-top: clamp(74px, 7.5vw, 121px); padding-bottom: clamp(74px, 7.5vw, 121px); }
+.mav-page .mav-outro h2 { margin-top: 24px; margin-bottom: 41px; }
+
+/* Tablet & phone: compact typography is intentional, not poster typography. */
+@media (max-width: 850px) {
+  .mav-page .mav-hero-title { font-size: clamp(2.4rem, 7vw, 4.1rem); line-height: 1.12; }
+  .mav-page .mav-hero-title span:last-child { font-size: clamp(2.4rem, 7vw, 4.1rem); line-height: 1.1; }
+  .mav-page .mav-hero-title span:first-child { line-height: 1.25; margin-bottom: 5px; }
+  .mav-page .mav-display-heading { font-size: clamp(2.2rem, 6.5vw, 3.7rem); line-height: 1.17; margin-bottom: 22px !important; }
+  .mav-page .mav-intro-lead { font-size: clamp(1.45rem, 3.8vw, 2.05rem); line-height: 1.24; }
+  .mav-page .mav-journal-idea-title { font-size: clamp(2.2rem, 5.6vw, 3.5rem); line-height: 1.16; }
+  .mav-page .mav-art-interlude-copy h2 { font-size: clamp(2.3rem, 6.9vw, 3.7rem); }
+  .mav-page .mav-practice-top h2 { font-size: clamp(2.25rem, 6vw, 3.6rem); }
+  .mav-page .mav-practice-text p { font-size: clamp(1.45rem, 4vw, 2.1rem); }
+  .mav-page .mav-spatial-heading h2 { font-size: clamp(2.1rem, 5.8vw, 3.4rem); line-height: 1.18; }
+  .mav-page .mav-idea-title { font-size: clamp(2.65rem, 7.1vw, 4rem); }
+  .mav-page .mav-idea-philosophy p { font-size: clamp(2rem, 5vw, 3.2rem); }
+  .mav-page .mav-idea-description h3 { font-size: clamp(1.75rem, 4.5vw, 2.6rem); }
+  .mav-page .mav-world-intro h2 { font-size: clamp(2.55rem, 6.8vw, 4.25rem); }
+  .mav-page .mav-world-stage-art strong { font-size: clamp(2.55rem, 7vw, 4rem); line-height: 1.09; }
+  .mav-page .mav-world-end p { font-size: clamp(1.25rem, 3.4vw, 1.85rem); line-height: 1.46; }
+  .mav-page .mav-origin h2 { font-size: clamp(2.4rem, 6.5vw, 4rem); }
+  .mav-page .mav-origin-content blockquote { font-size: clamp(1.85rem, 4.5vw, 2.8rem); line-height: 1.26; }
+  .mav-page .mav-institutions-heading { font-size: clamp(2.15rem, 5.4vw, 3.5rem); }
+  .mav-page .mav-enquiry-intro h2 { font-size: clamp(2.15rem, 5.5vw, 3.4rem); }
+  .mav-page .mav-house-content h2 { font-size: clamp(2.2rem, 5.8vw, 3.6rem); }
+  .mav-page .mav-outro h2 { font-size: clamp(2.5rem, 6.5vw, 4.2rem); }
+  .mav-page .mav-portrait-wrap { margin-top: 20px; }
+  .mav-page .mav-journal-idea-lead { margin-top: 37px; margin-bottom: 36px; gap: 22px; }
+  .mav-page .mav-journal-dimensional-footer { margin-top: 35px; }
+  .mav-page .mav-practice-composition { gap: 29px; }
+  .mav-page .mav-origin-content { gap: 28px; }
+  .mav-page .mav-outro-bottom { gap: 24px; }
+}
+
+@media (max-width: 600px) {
+  /* Mobile follows existing image widths and text alignment. */
+  .mav-page .mav-hero-title { font-size: clamp(2.05rem, 8.2vw, 3.15rem); }
+  .mav-page .mav-hero-title span:last-child { font-size: clamp(2.05rem, 8.2vw, 3.15rem); }
+  .mav-page .mav-hero-title span:first-child { font-size: clamp(1rem, 4vw, 1.4rem); }
+  .mav-page .mav-display-heading { font-size: clamp(2rem, 7.3vw, 2.9rem); }
+  .mav-page .mav-intro-lead { font-size: clamp(1.3rem, 4.4vw, 1.65rem); }
+  .mav-page .mav-journal-idea-title { font-size: clamp(2.05rem, 6.6vw, 2.75rem); }
+  .mav-page .mav-art-interlude-copy h2 { font-size: clamp(2.05rem, 7.3vw, 3rem); }
+  .mav-page .mav-practice-top h2 { font-size: clamp(2.05rem, 7.2vw, 2.95rem); }
+  .mav-page .mav-spatial-heading h2 { font-size: clamp(2rem, 6.9vw, 2.75rem); }
+  .mav-page .mav-idea-title { font-size: clamp(2.45rem, 8vw, 3.15rem); }
+  .mav-page .mav-world-intro h2 { font-size: clamp(2.35rem, 8vw, 3.2rem); }
+  .mav-page .mav-origin h2 { font-size: clamp(2.3rem, 7.7vw, 3.15rem); }
+  .mav-page .mav-institutions-heading { font-size: clamp(2rem, 6.8vw, 2.85rem); }
+  .mav-page .mav-enquiry-intro h2 { font-size: clamp(2.08rem, 7vw, 2.85rem); }
+  .mav-page .mav-house-content h2 { font-size: clamp(2.12rem, 7.25vw, 2.95rem); }
+  .mav-page .mav-outro h2 { font-size: clamp(2.3rem, 7.8vw, 3.25rem); }
+  .mav-page .mav-practice-text { padding-top: 0; }
+  .mav-page .mav-practice-composition { gap: 23px; }
+  .mav-page .mav-intro-topline { margin-bottom: 24px; }
+  .mav-page .mav-journal-dimensional-scene { gap: 26px; }
+  .mav-page .mav-journal-dimensional-footer { margin-top: 24px; }
+  .mav-page .mav-outro h2 { margin-bottom: 29px; }
+}
+
+
+/* ============================================================================
+   DESKTOP H2 TYPOGRAPHY — requested sizes only (October 2026)
+   On desktop, normal H2 text is 1.5rem; emphasized/italic text is 3rem.
+   This rule is scoped to the About Artist main content and does not affect
+   mobile typography, the hero H1, or shared navigation/footer components.
+   ============================================================================ */
+@media (min-width: 851px) {
+  .mav-page .mav-main h2 {
+    font-size: 1.5rem;
+    line-height: 1.45;
+  }
+
+  .mav-page .mav-main h2 em,
+  .mav-page .mav-art-interlude-copy h2 span {
+    font-size: 3rem;
+    line-height: 1.2;
+  }
+}
+
+/* ============================================================================
+   SECTIONS 02 & 04 — FULL VIEWPORT HEIGHT
+   Exact 100vh on normal desktop screens. On shorter screens and phones,
+   content can grow beyond 100vh so it remains completely readable.
+   Scoped only to Art in Many Forms and The Idea.
+   ============================================================================ */
+.mav-page .mav-art-interlude,
+.mav-page .mav-idea {
+  min-height: 100vh;
+}
+
+@media (min-width: 851px) and (min-height: 680px) {
+  .mav-page .mav-art-interlude,
+  .mav-page .mav-idea {
+    height: 100vh;
+  }
+}
+
+@media (max-width: 850px), (max-height: 679px) {
+  .mav-page .mav-art-interlude,
+  .mav-page .mav-idea {
+    height: auto;
+    min-height: 100vh;
+  }
+}
+
+
+/* ============================================================================
+   04 / THE IDEA — more compact composition (this section only)
+   Keeps the previously requested viewport height; reduces internal dead space.
+   ============================================================================ */
+@media (min-width: 851px) {
+  .mav-page .mav-idea {
+    padding: clamp(28px, 4.5vh, 54px) clamp(22px, 5.5vw, 110px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .mav-page .mav-idea-title {
+    margin: clamp(17px, 2.5vh, 26px) 0 clamp(15px, 2.6vh, 26px) !important;
+    line-height: 1.22;
+  }
+  .mav-page .mav-idea-lower {
+    grid-template-columns: minmax(0, .76fr) minmax(0, 1fr);
+    gap: clamp(28px, 4.2vw, 64px);
+    align-items: start;
+  }
+  .mav-page .mav-idea-philosophy p {
+    font-size: clamp(1.95rem, 2.9vw, 3rem);
+    line-height: 1.13;
+    margin-bottom: 7px;
+  }
+  .mav-page .mav-idea-description {
+    max-width: 570px;
+  }
+  .mav-page .mav-idea-description h3 {
+    font-size: clamp(1.45rem, 1.8vw, 2.05rem);
+    line-height: 1.22;
+    margin-bottom: 10px;
+  }
+  .mav-page .mav-idea-description p {
+    font-size: .84rem;
+    line-height: 1.63;
+    margin-bottom: 9px;
+  }
+  .mav-page .mav-idea-enquire {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 850px) {
+  .mav-page .mav-idea {
+    padding: clamp(45px, 7vw, 66px) clamp(22px, 5.5vw, 110px);
+  }
+  .mav-page .mav-idea-title {
+    margin: 22px 0 22px !important;
+    line-height: 1.2;
+  }
+  .mav-page .mav-idea-lower {
+    gap: 25px;
+  }
+  .mav-page .mav-idea-philosophy p {
+    margin-bottom: 7px;
+    line-height: 1.18;
+  }
+  .mav-page .mav-idea-description h3 {
+    margin-bottom: 10px;
+  }
+  .mav-page .mav-idea-description p {
+    margin-bottom: 10px;
+    line-height: 1.65;
+  }
+  .mav-page .mav-idea-enquire {
+    margin-top: 9px;
+  }
+}
+
+/* ============================================================================
+   01 / WHO IS ANJAAN — compact layout ONLY
+   Less empty space around the chapter and its copy. On desktop the portrait is
+   slightly narrower, with the same 4:5 proportions and no additional crop.
+   All other page sections, typography sizes, and effects remain unchanged.
+   ============================================================================ */
+.mav-page .mav-intro {
+  padding-top: clamp(32px, 4.2vw, 64px);
+  padding-bottom: clamp(38px, 4.6vw, 70px);
+}
+.mav-page .mav-intro-topline {
+  margin-bottom: clamp(12px, 1.7vw, 23px);
+}
+.mav-page .mav-intro-grid {
+  gap: clamp(20px, 3.1vw, 46px);
+}
+.mav-page .mav-intro .mav-display-heading {
+  margin-bottom: clamp(10px, 1.3vw, 18px) !important;
+}
+.mav-page .mav-intro-lead {
+  margin-bottom: 12px !important;
+  line-height: 1.26;
+}
+.mav-page .mav-intro-words .mav-body-copy {
+  margin-bottom: 8px;
+  line-height: 1.68;
+}
+.mav-page .mav-intro-words .mav-body-copy:last-child {
+  margin-bottom: 0;
+}
+.mav-page .mav-intro .mav-image-credit {
+  padding-top: 8px;
+}
+
+@media (min-width: 851px) {
+  .mav-page .mav-intro .mav-portrait-wrap {
+    width: min(100%, 425px);
+    max-width: 425px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 850px) {
+  .mav-page .mav-intro {
+    padding-top: 36px;
+    padding-bottom: 44px;
+  }
+  .mav-page .mav-intro-topline {
+    margin-bottom: 14px;
+  }
+  .mav-page .mav-intro .mav-display-heading {
+    margin-bottom: 12px !important;
+  }
+  .mav-page .mav-intro-lead {
+    margin-bottom: 10px !important;
+  }
+  .mav-page .mav-intro .mav-portrait-wrap {
+    margin-top: 14px;
+  }
+}
+
+/* ============================================================================
+   MOBILE-ONLY REFINEMENTS — Section 01 caption and Section 02 full-width image
+   All other chapters and desktop/tablet layouts stay as before.
+   ============================================================================ */
+@media (max-width: 767px) {
+  /* The oversized decorative "THE ARTIST" sat behind the photo credit on phones.
+     Retain the actual centered caption below the portrait instead. */
+  .mav-page .mav-intro-sideword {
+    display: none;
+  }
+  .mav-page .mav-intro .mav-image-credit {
+    text-align: center;
+  }
+
+  /* Section 02 — 70% of phone viewport height and true edge-to-edge width.
+     Overrides its previous mobile 96vw width and 100vh min-height. */
+  .mav-page .mav-art-interlude {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    height: 70vh;
+    height: 70svh;
+    min-height: 70vh;
+    min-height: 70svh;
+  }
+  .mav-page .mav-art-interlude-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+
+/* ============================================================================
+   Subtle scroll parallax — background art in chapters 02 and the closing chapter.
+   Animates only the image transform; section layout and foreground copy stay put.
+   ============================================================================ */
+.mav-page .mav-art-interlude-image,
+.mav-page .mav-outro-media img {
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mav-page .mav-art-interlude-image,
+  .mav-page .mav-outro-media img {
+    transform: none !important;
+    will-change: auto;
+  }
+}
+
+
+/* ============================================================================
+   Chapter parallax: 02 (artwork), 04 (KARMA depth), 06 (origin quote).
+   Chapter 02 already uses scroll-driven motion on its painting; the following
+   rules support the new, independent typography layers in chapters 04 and 06.
+   Text positioning, font sizes and section heights are unchanged.
+   ============================================================================ */
+.mav-page .mav-idea-backdrop-text,
+.mav-page .mav-idea-title,
+.mav-page .mav-origin h2,
+.mav-page .mav-origin-content blockquote {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mav-page .mav-idea-backdrop-text,
+  .mav-page .mav-idea-title,
+  .mav-page .mav-origin h2,
+  .mav-page .mav-origin-content blockquote {
+    transform: none !important;
+    will-change: auto;
+  }
+}
+
+
+/* SECTION 05 — World Frames narrative aligns with the left editorial gutter.
+   Desktop only; mobile section width and text layout are unchanged. */
+@media (min-width: 851px) {
+  .mav-page .mav-world-end {
+    margin-left: clamp(22px, 5.5vw, 110px);
+    margin-right: auto;
+    text-align: left;
+  }
+}
+.mav-page .mav-world-end p {
+  text-align: left;
+}
+
+
+/* ============================================================================
+   CHAPTER 01 / THE ARTIST — editorial portrait redesign (November 2026)
+   Replaces only the old "Who is Anjaan?" presentation, preserving the actual
+   artist photograph, the established cream palette, and all other chapters.
+   ============================================================================ */
+.mav-page .mav-intro--editorial {
+  position: relative;
+  padding: clamp(64px, 7.5vw, 116px) clamp(18px, 5.5vw, 110px) clamp(78px, 9vw, 138px);
+  background: #f5f2ec;
+}
+.mav-page .mav-intro-editorial-shell {
+  width: 100%;
+  max-width: 1430px;
+  margin-inline: auto;
+}
+.mav-page .mav-intro-editorial-rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #d7d0c5;
+  color: #59534e;
+  font-size: .61rem;
+  font-weight: 650;
+  letter-spacing: .16em;
+  line-height: 1.6;
+}
+.mav-page .mav-intro-editorial-chapter {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.mav-page .mav-intro-editorial-chapter b {
+  color: #8c6e54;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.mav-page .mav-intro-editorial-edition { text-align: right; }
+.mav-page .mav-intro-editorial-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(44px, 7vw, 128px);
+  padding-top: clamp(40px, 5vw, 83px);
+}
+.mav-page .mav-intro-editorial-visual,
+.mav-page .mav-intro-editorial-story { min-width: 0; }
+.mav-page .mav-intro-editorial-figure { margin: 0; }
+.mav-page .mav-intro-editorial-photo {
+  position: relative;
+  aspect-ratio: 4 / 4.65;
+  background: #d6d0c6;
+  overflow: hidden;
+}
+.mav-page .mav-intro-editorial-photo::after {
+  position: absolute;
+  inset: 58% 0 0;
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(16,15,14,.32), transparent);
+}
+.mav-page .mav-intro-editorial-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  filter: none;
+  transition: transform 1s cubic-bezier(.22,1,.36,1);
+}
+.mav-page .mav-intro-editorial-photo-mark {
+  position: absolute;
+  z-index: 1;
+  left: 22px;
+  bottom: 20px;
+  color: #fffaf3;
+  font-size: .62rem;
+  font-weight: 650;
+  letter-spacing: .17em;
+}
+.mav-page .mav-intro-editorial-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid #bfb5a8;
+  color: #5f5851;
+  font-size: .59rem;
+  font-weight: 650;
+  line-height: 1.55;
+  letter-spacing: .12em;
+}
+.mav-page .mav-intro-editorial-caption span:last-child {
+  color: #81796f;
+  text-align: right;
+  font-size: .55rem;
+}
+.mav-page .mav-intro-editorial-story {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: 10px;
+}
+.mav-page .mav-intro-editorial-name {
+  margin: 0 0 clamp(22px, 2.8vw, 38px);
+  color: #6d665e;
+  font-size: .59rem;
+  font-weight: 700;
+  line-height: 1.8;
+  letter-spacing: .16em;
+}
+.mav-page .mav-intro-editorial-name span {
+  color: #8c8176;
+  font-weight: 500;
+}
+/* Override the global desktop H2 size/italic rules only for this heading. */
+.mav-page .mav-main .mav-intro-editorial-title {
+  max-width: 670px;
+  margin: 0 !important;
+  font-family: var(--mav-display);
+  color: #25231f;
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: -.028em;
+  line-height: 1.08;
+}
+.mav-page .mav-main .mav-intro-editorial-title em {
+  display: inline-block;
+  color: #8a705b;
+  font-family: var(--mav-serif);
+  font-size: 1.08em;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -.03em;
+}
+.mav-page .mav-intro-editorial-accent {
+  width: 54px;
+  height: 1px;
+  margin: clamp(23px, 2.8vw, 40px) 0 clamp(21px, 2.3vw, 33px);
+  background: #af875d;
+}
+.mav-page .mav-intro-editorial-lead {
+  max-width: 550px;
+  margin: 0 0 21px;
+  color: #34312d;
+  font-family: var(--mav-serif);
+  font-size: clamp(1.55rem, 2.08vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.17;
+}
+.mav-page .mav-intro-editorial-copy {
+  max-width: 536px;
+}
+.mav-page .mav-intro-editorial-copy p {
+  margin: 0 0 13px;
+  color: #625b54;
+  font-size: clamp(.86rem, .94vw, .99rem);
+  font-weight: 400;
+  line-height: 1.82;
+}
+.mav-page .mav-intro-editorial-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  width: 100%;
+  margin-top: clamp(20px, 3.2vw, 43px);
+  padding-top: 19px;
+  border-top: 1px solid #d7d0c5;
+}
+.mav-page .mav-intro-editorial-years {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mav-page .mav-intro-editorial-years strong {
+  color: #36322c;
+  font-family: var(--mav-serif);
+  font-size: clamp(2.5rem, 3.3vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -.03em;
+  line-height: .8;
+}
+.mav-page .mav-intro-editorial-years sup {
+  font-family: var(--mav-body);
+  font-size: .38em;
+  vertical-align: super;
+  padding-left: 1px;
+}
+.mav-page .mav-intro-editorial-years > span {
+  color: #746c63;
+  font-size: .55rem;
+  font-weight: 700;
+  letter-spacing: .11em;
+  line-height: 1.65;
+}
+.mav-page .mav-intro-editorial-next {
+  display: inline-flex;
+  gap: 13px;
+  align-items: center;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #8e8276;
+  color: #38332d;
+  font-size: .57rem;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: gap .25s ease;
+}
+.mav-page .mav-intro-editorial-next:hover { gap: 19px; }
+.mav-page .mav-intro-editorial-next > span { font-size: 1.1rem; line-height: 1; }
+@media (min-width: 851px) and (hover: hover) and (pointer: fine) {
+  .mav-page .mav-intro-editorial-photo:hover img { transform: scale(1.035); }
+}
+@media (min-width: 701px) and (max-width: 1050px) {
+  .mav-page .mav-intro-editorial-layout { gap: clamp(32px, 4vw, 58px); }
+  .mav-page .mav-main .mav-intro-editorial-title { font-size: clamp(2.45rem, 4.4vw, 3.6rem); }
+  .mav-page .mav-intro-editorial-name { font-size: .54rem; }
+  .mav-page .mav-intro-editorial-foot { flex-wrap: wrap; }
+}
+@media (max-width: 700px) {
+  .mav-page .mav-intro--editorial {
+    padding: 49px 0 72px;
+  }
+  .mav-page .mav-intro-editorial-shell { width: 100%; }
+  .mav-page .mav-intro-editorial-rail {
+    padding: 0 5vw 17px;
+    margin-bottom: 0;
+  }
+  .mav-page .mav-intro-editorial-edition { display: none; }
+  .mav-page .mav-intro-editorial-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 31px;
+    padding-top: 31px;
+  }
+  .mav-page .mav-intro-editorial-story {
+    order: -1;
+    align-self: stretch;
+    padding: 0 5vw;
+  }
+  .mav-page .mav-intro-editorial-name { margin-bottom: 18px; font-size: .55rem; }
+  .mav-page .mav-main .mav-intro-editorial-title {
+    font-size: clamp(2.45rem, 8.2vw, 3.3rem);
+    line-height: 1.11;
+  }
+  .mav-page .mav-main .mav-intro-editorial-title em { font-size: 1.08em; }
+  .mav-page .mav-intro-editorial-accent { margin: 19px 0 20px; width: 40px; }
+  .mav-page .mav-intro-editorial-lead {
+    margin-bottom: 13px;
+    font-size: clamp(1.52rem, 5.5vw, 1.9rem);
+  }
+  .mav-page .mav-intro-editorial-copy p { font-size: .9rem; line-height: 1.78; }
+  .mav-page .mav-intro-editorial-foot { margin-top: 20px; padding-top: 17px; }
+  .mav-page .mav-intro-editorial-visual {
+    align-self: center;
+    width: 94vw;
+    max-width: 94vw;
+    margin: 0 auto;
+  }
+  .mav-page .mav-intro-editorial-photo { aspect-ratio: 4 / 4.5; }
+  .mav-page .mav-intro-editorial-photo img { object-position: center 38%; }
+  .mav-page .mav-intro-editorial-photo-mark { left: 17px; bottom: 17px; }
+  .mav-page .mav-intro-editorial-caption { margin-top: 12px; padding-top: 11px; }
+}
+@media (max-width: 400px) {
+  .mav-page .mav-intro-editorial-rail { font-size: .55rem; }
+  .mav-page .mav-intro-editorial-story { padding-inline: 5vw; }
+  .mav-page .mav-main .mav-intro-editorial-title { font-size: clamp(2.17rem, 8.2vw, 2.7rem); }
+  .mav-page .mav-intro-editorial-foot { gap: 13px; }
+  .mav-page .mav-intro-editorial-years strong { font-size: 2.5rem; }
+  .mav-page .mav-intro-editorial-years > span { font-size: .5rem; }
+  .mav-page .mav-intro-editorial-next { font-size: .52rem; gap: 7px; }
+  .mav-page .mav-intro-editorial-caption span:last-child { font-size: .49rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mav-page .mav-intro-editorial-photo img { transition: none !important; transform: none !important; }
+}
+
+/* Section 05 only: World Frames paragraph spans the artwork stage width. */
+.mav-page .mav-world-end {
+  width: calc(100% - 2 * clamp(22px, 5.5vw, 110px));
+  max-width: none;
+  margin-left: clamp(22px, 5.5vw, 110px);
+  margin-right: clamp(22px, 5.5vw, 110px);
+}

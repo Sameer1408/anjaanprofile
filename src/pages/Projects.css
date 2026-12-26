@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --primary-gold: #88b019; /* Your brand gold/green */
+  --text-dark: #1a1a1a;
+  --text-grey: #555;
+  --bg-light: #fafafa;
+}
+
+.projects-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #fff;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+/* --- HERO SECTION --- */
+.projects-hero {
+  height: 55vh;
+  background-image: url('https://res.cloudinary.com/digze3wuc/image/upload/v1763389356/photo_6309601541500898610_y_zmthqi.jpg'); 
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.projects-hero-overlay {
+  background: rgba(0, 0, 0, 0.55); 
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.projects-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  color: #fff;
+  letter-spacing: 2px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.projects-hero p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* --- FILTER SECTION --- */
+.projects-filter-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 60px 0;
+  padding: 0 20px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: transparent;
+  border: none;
+  padding: 10px 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #999;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.filter-btn::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-gold);
+    transition: width 0.3s;
+}
+
+.filter-btn.active, .filter-btn:hover {
+  color: var(--text-dark);
+}
+
+.filter-btn.active::after {
+    width: 100%;
+}
+
+/* --- LIST CONTAINER --- */
+.projects-list-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 120px; /* Generous spacing between projects */
+  padding-bottom: 150px;
+}
+
+/* --- PROJECT ROW LAYOUT --- */
+.project-row-wrapper {
+  width: 85%;
+  max-width: 1500px;
+  display: flex;
+  flex-direction: row;
+  align-items: center; /* Center vertically */
+  gap: 80px; /* Space between Video and Text */
+}
+
+/* LEFT: MEDIA (60%) */
+.project-left-media {
+  flex: 1.3;
+  position: relative;
+}
+
+/* ✅ UPDATED: 16:9 Aspect Ratio */
+.media-frame {
+    width: 100%;
+    height: auto; /* Let aspect ratio define height */
+    aspect-ratio: 16 / 9; /* ✅ Forces Widescreen */
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+    background-color: #000;
+}
+
+.main-project-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Keeps it full without bars */
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.media-frame:hover .main-project-media {
+    transform: scale(1.02); 
+}
+
+
+/* RIGHT: DETAILS (40%) */
+.project-right-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.detail-content {
+    padding: 20px 0;
+}
+
+/* Meta Tags (Category & Status) */
+.meta-tags {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.category-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #888;
+  font-weight: 600;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.status-text {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Dynamic Colors for Status */
+.status-dot[data-status="ONGOING"] { background-color: #e67e22; }
+.status-text[data-status="ONGOING"] { color: #e67e22; }
+
+.status-dot[data-status="COMPLETED"] { background-color: #27ae60; }
+.status-text[data-status="COMPLETED"] { color: #27ae60; }
+
+.status-dot[data-status="UPCOMING"] { background-color: #2980b9; }
+.status-text[data-status="UPCOMING"] { color: #2980b9; }
+
+
+/* Typography */
+.project-right-details h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem; /* Large, bold title */
+  margin: 10px 0 20px 0;
+  color: var(--text-dark);
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+.title-divider {
+    width: 60px;
+    height: 2px;
+    background-color: var(--primary-gold);
+    border: none;
+    margin-bottom: 30px;
+    margin-left: 0;
+}
+
+.description-text {
+  font-size: 1.05rem;
+  line-height: 1.9; /* Loose leading for readability */
+  color: var(--text-light);
+  font-weight: 300;
+  margin-bottom: 40px;
+}
+
+/* Gallery Strip */
+.project-gallery-block h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #333;
+  font-style: italic;
+}
+
+.gallery-strip {
+  display: flex;
+  gap: 15px;
+}
+
+.gallery-thumb-frame {
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid #eee;
+    transition: transform 0.3s ease;
+}
+
+.gallery-thumb-frame:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.gallery-thumb-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.no-projects {
+  text-align: center;
+  padding: 50px;
+  color: #aaa;
+  font-size: 1.2rem;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 1024px) {
+  .project-row-wrapper {
+    flex-direction: column; /* Stack them */
+    gap: 40px;
+    width: 90%;
+    border-bottom: 1px solid #eee; /* Divider only on mobile */
+    padding-bottom: 60px;
+  }
+
+  .project-row-wrapper:last-child {
+      border-bottom: none;
+  }
+
+  .project-left-media {
+    width: 100%;
+    flex: none;
+  }
+  
+  /* ✅ Ensure 16:9 on Tablet too */
+  .media-frame {
+      height: auto; 
+      aspect-ratio: 16/9;
+  }
+
+  .project-right-details {
+    width: 100%;
+    flex: none;
+  }
+
+  .project-right-details h2 {
+      font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-hero h1 { font-size: 2.5rem; }
+  .projects-hero p { font-size: 1rem; }
+  
+  .projects-filter-container {
+      gap: 15px;
+      margin: 40px 0;
+  }
+
+  /* ✅ Ensure 16:9 on Mobile */
+  .media-frame {
+      height: auto;
+      aspect-ratio: 16/9;
+  }
+  
+  .project-right-details h2 {
+      font-size: 2rem;
+  }
+  
+  .description-text {
+      font-size: 0.95rem;
+  }
+
+  .gallery-thumb-frame {
+      width: 80px;
+      height: 80px;
+  }
+  
+  .projects-list-container {
+      gap: 60px;
+  }
+}
+
+/* --- LIGHTBOX STYLES --- */
+.lightbox-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.85); /* Dark transparent background */
+    backdrop-filter: blur(5px); /* Premium blur effect */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Ensures it is on top of navbars */
+    cursor: pointer;
+}
+
+.lightbox-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: default;
+}
+
+.lightbox-image {
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 0px;
+    right: -40px;
+    color: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.lightbox-close:hover {
+    transform: scale(1.2);
+    color: #ff4d4d; /* Slight red tint on hover */
+}
+
+/* Ensure the thumbnails look clickable */
+.gallery-thumb-frame:hover {
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}

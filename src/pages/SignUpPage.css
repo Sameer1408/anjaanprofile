@@ -1,0 +1,255 @@
+/* --- SignUp Page Container --- */
+.signup-page-container {
+  display: flex;
+  width: 90%;
+  min-height: calc(100vh - 80px);
+  margin: auto;
+  margin-top: 120px;
+  margin-bottom: 50px;
+}
+
+/* --- 1. Image Pane (The "Brand" side) --- */
+.signup-image-pane {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+
+  /* Total cycle 45s: 15s per image */
+  animation: bgChange 20s infinite ease-in-out;
+  transition: background-image 2s ease-in-out;
+  background-blend-mode: overlay;
+}
+
+/* --- Keyframes for background transitions with pauses --- */
+@keyframes bgChange {
+
+  0%,
+  30% {
+    background-image: url('https://res.cloudinary.com/digze3wuc/image/upload/v1763312113/artist_paintings/vnocstkazxp95d16ncn9.jpg');
+  }
+
+  33%,
+  63% {
+    /* background-image: url('/assets/Paintings/artist.jpg'); */
+  }
+
+  66%,
+  96% {
+    background-image: url('https://res.cloudinary.com/digze3wuc/image/upload/v1763390594/erawat_p_tq3nhz.jpg');
+  }
+
+  100% {
+    background-image: url('https://res.cloudinary.com/digze3wuc/image/upload/v1763312113/artist_paintings/vnocstkazxp95d16ncn9.jpg');
+  }
+}
+
+
+
+.signup-image-overlay {
+  background-color: rgba(0, 0, 0, 0.4);
+  /* Dark overlay to make text readable */
+  padding: 30px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.signup-image-overlay h2 {
+  color: #fff;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.signup-image-overlay p {
+  color: #eee;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* --- 2. Form Pane (The "Action" side) --- */
+.signup-form-pane {
+  flex: 1;
+  /* Takes up the other 50% */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: #f9f9f9;
+  /* A very light grey background */
+}
+
+.form-content {
+  width: 100%;
+  max-width: 450px;
+  /* Keeps the form from getting too wide */
+}
+
+.form-content h3 {
+  font-size: 2.2rem;
+  font-weight:100;
+  font-family: var(--font-heading);
+  margin-bottom: 10px;
+}
+
+.form-subtext {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.form-link {
+  color: #333;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* --- Form Group Styling --- */
+.form-group {
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+/* For First/Last Name */
+.form-group-split {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="tel"] {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: rgba(136, 180, 25, 0.886);
+  /* Use your brand color for focus */
+  box-shadow: 0 0 5px rgba(136, 180, 25, 0.3);
+}
+
+.form-terms {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.form-terms input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+
+.form-error {
+  color: #d93025;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+}
+
+/* --- The Sign Up Button --- */
+.btn-signup {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  /* THIS IS YOUR BRAND COLOR FROM HomePage.js */
+  background-color: rgba(136, 180, 25, 0.886);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-signup:hover {
+  /* A slightly darker shade on hover */
+  background-color: rgba(116, 153, 21, 1);
+}
+
+/* --- Responsive for Mobile --- */
+@media (max-width: 768px) {
+  .signup-page-container {
+    flex-direction: column;
+    margin-top: 60px;
+    /* Adjust for mobile navbar height */
+  }
+
+  .signup-image-pane {
+    min-height: 250px;
+    /* Give the image some space on mobile */
+    flex: auto;
+    /* Reset flex */
+  }
+
+  .signup-image-overlay {
+    padding: 20px;
+  }
+
+  .signup-image-overlay h2 {
+    font-size: 1.5rem;
+  }
+
+  .signup-image-overlay p {
+    font-size: 0.9rem;
+  }
+
+  .signup-form-pane {
+    flex: auto;
+    /* Reset flex */
+    padding: 30px 20px;
+    /* Adjust padding for mobile */
+  }
+}
+
+/* Smooth transitions between steps */
+.smooth-form {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.otp-text {
+  font-size: 0.95rem;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+.success-message {
+  text-align: center;
+}
+
+.success-message h4 {
+  color: rgba(136, 180, 25, 0.886);
+  margin-bottom: 10px;
+}

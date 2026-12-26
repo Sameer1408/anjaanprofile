@@ -1,0 +1,680 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap');
+
+:root {
+    --bg-elite: #ffffff;
+    --text-primary: #111111;
+    --text-secondary: #555555;
+    --accent-champagne: #c4a36e;
+    --line-delicate: rgba(0, 0, 0, 0.06);
+
+    /* The Professional Luxury Font Pairing */
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+.original-details-page {
+    background-color: white;
+    min-height: 100vh;
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Fallback spacer */
+.nav-spacer {
+    height: 120px;
+    width: 100%;
+}
+
+/* ==========================================
+   CINEMATIC VIEWING ROOM HERO (Smaller & Thinner)
+   ========================================== */
+.original-interior-hero {
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    background-color: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 80px;
+}
+
+.interior-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.8;
+}
+
+.interior-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.539);
+}
+
+.interior-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+    margin-top: -40px;
+}
+
+.interior-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: rgba(255, 255, 255, 0.7);
+    display: block;
+    margin-bottom: 15px;
+}
+
+.interior-hero-content h2 {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    font-weight: 400;
+    margin: 0;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   MAIN DOSSIER LAYOUT (Smaller Visuals)
+   ========================================== */
+.original-dossier-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start; /* CRITICAL FIX: Allows sticky to work */
+    gap: 100px;
+    padding: 0 5vw 120px 5vw;
+}
+
+/* LEFT SIDE: Visuals are scaled down */
+.original-visuals {
+    flex: 1;
+    max-width: 480px;
+    margin-right: auto;
+}
+
+/* CRITICAL FIX: Make visual side sticky ONLY on desktop screens */
+@media (min-width: 901px) {
+    .original-visuals {
+        position: -webkit-sticky !important; /* Safari */
+        position: sticky !important; 
+        top: -20px; /* Gap from the navbar */
+        z-index: 10; /* Keeps it above text when scrolling */
+    }
+}
+
+.original-main-image-wrapper {
+    position: relative;
+    background: #ffffff;
+    padding: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.03);
+    aspect-ratio: 4/5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.original-main-image {
+    max-width: 100%;
+    max-height: 91%;
+    object-fit: contain;
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.expand-hint {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: rgba(10, 10, 10, 0.4);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    font-family: var(--font-body);
+    padding: 6px 12px;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: all 0.4s ease;
+}
+
+.original-main-image-wrapper:hover .expand-hint {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.original-thumbnails {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.original-thumbnails img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    opacity: 0.3;
+    transition: all 0.4s ease;
+}
+
+.original-thumbnails img.active-thumb,
+.original-thumbnails img:hover {
+    opacity: 1;
+    border-color: var(--accent-champagne);
+}
+
+/* RIGHT SIDE: Thin typography */
+.original-data {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    max-width: 550px;
+}
+
+.curatorial-tagD {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    padding: 5px 10px;
+    margin-bottom: 12px;
+    font-weight: 500;
+    border-radius: 2px;
+    text-align: left;
+}
+
+.tag-singularD {
+    background-color: #f0f0f0;
+    color: var(--text-secondary);
+    border: 1px solid #e0e0e0;
+}
+
+.original-title {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 400;
+    margin-bottom: 10px;
+    line-height: 1.1;
+    width: 100%;
+    color: var(--text-primary);
+}
+
+.original-artist {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 50px;
+    width: 100%;
+    font-weight: 400;
+}
+
+.original-specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 30px;
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    width: 100%;
+}
+
+.spec-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.spec-label {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #999;
+    margin-bottom: 3px;
+}
+
+.spec-value {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    font-weight: 400;
+}
+
+.availability-status {
+    color: var(--accent-champagne);
+    font-weight: 500;
+}
+
+/* ==========================================
+   HTML STORY INJECTION STYLING
+   ========================================== */
+.original-story {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin-bottom: 60px;
+    width: 100%;
+    text-align: left;
+}
+
+.original-story h1, 
+.original-story h2 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    font-weight: 400;
+    margin-top: 40px !important;
+    margin-bottom: 15px !important;
+    line-height: 1.2;
+}
+
+.original-story h1 {
+    font-size: 2.2rem;
+    color: var(--accent-champagne);
+}
+
+.original-story h1:first-child {
+    margin-top: 0 !important;
+}
+
+.original-story h1 + br,
+.original-story h1 + br + br,
+.original-story h2 + br,
+.original-story h2 + br + br,
+.original-story hr + br,
+.original-story hr + br + br {
+    display: none !important;
+}
+
+.original-story b, 
+.original-story strong {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.original-story hr {
+    margin: 0px 0 !important;
+    border: none;
+    border-top: 1px solid var(--line-delicate);
+}
+
+/* Redesigned Inquiry Box (Smaller & Lighter) */
+.original-inquiry-box {
+    background: #faf9f6;
+    padding: 30px;
+    border-left: 1px solid var(--accent-champagne);
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.inquiry-title {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    font-weight: 400;
+    color: var(--text-primary);
+}
+
+.inquiry-desc {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 25px;
+}
+
+.inquiry-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.inquiry-actions a {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    font-size: 0.7rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.4s ease;
+}
+
+.btn-elite-whatsapp {
+    background: var(--text-primary);
+    color: #fff;
+    border: 1px solid var(--text-primary);
+}
+
+.btn-elite-whatsapp:hover {
+    background: transparent;
+    color: var(--text-primary);
+}
+
+.btn-elite-email {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid #ddd;
+}
+
+.btn-elite-email:hover {
+    border-color: var(--text-primary);
+}
+
+.trust-indicators {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 400;
+}
+
+.trust-item i {
+    color: var(--accent-champagne);
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ==========================================
+   RELATED WORKS & LIGHTBOX (Smaller Elements)
+   ========================================== */
+.related-originals-section {
+    max-width: 1300px;
+    margin: 0 auto 100px auto;
+    padding: 80px 5vw 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.related-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.related-header h2 {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    font-weight: 400;
+    margin-top: 10px;
+    color: var(--text-primary);
+}
+
+.curatorial-tag-gold {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--accent-champagne);
+}
+
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.related-card {
+    cursor: pointer;
+    text-align: center;
+}
+
+.related-img-wrapper {
+    aspect-ratio: 4/5;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.related-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.related-card:hover .related-img-wrapper img {
+    transform: scale(1.04);
+}
+
+.related-card h4 {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 400;
+    transition: color 0.3s ease;
+    color: var(--text-primary);
+}
+
+.related-card:hover h4 {
+    color: var(--accent-champagne);
+}
+
+/* Standard Ligthbox remains bold */
+.elite-lightbox-overlay {
+    background: rgba(0, 0, 0, 0.98);
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.elite-lightbox-content {
+    position: relative;
+    max-width: 95vw;
+    max-height: 95vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+}
+
+.elite-lightbox-img {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+}
+
+.elite-lightbox-close {
+    position: fixed;
+    top: 5px;
+    right: 5px;
+    background: transparent;
+    border: none;
+    font-size: 4rem;
+    font-weight: 100;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 10000;
+}
+
+.elite-lightbox-close:hover {
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+@media (max-width: 1024px) {
+    .original-dossier-container {
+        gap: 60px;
+    }
+
+    .original-visuals {
+        max-width: 400px;
+    }
+
+    .original-interior-hero {
+        height: 50vh;
+    }
+
+    .interior-hero-content h2 {
+        font-size: 3.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .original-dossier-container {
+        flex-direction: column;
+        gap: 50px;
+        padding: 0 2vw 120px 2vw;
+    }
+
+    .original-main-image-wrapper {
+        padding: 5px;
+    }
+
+    .original-interior-hero {
+        height: 45vh;
+        margin-bottom: 40px;
+    }
+
+    .interior-hero-content h2 {
+        font-size: 2.8rem;
+    }
+
+    .interior-eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 4px;
+    }
+
+    .nav-spacer {
+        height: 90px;
+    }
+
+    .original-visuals {
+        max-width: 100%;
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .original-data {
+        align-items: center;
+        text-align: center;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .original-title {
+        font-size: 2.5rem;
+        text-align: center;
+    }
+
+    .original-artist {
+        text-align: center;
+    }
+
+    .curatorial-tagD {
+        text-align: center;
+    }
+
+    .original-specs-grid {
+        text-align: center;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .spec-item {
+        align-items: center;
+    }
+
+    .original-story {
+        text-align: center;
+    }
+
+    .original-inquiry-box {
+        text-align: center;
+        border-left: none;
+        border-top: 1px solid var(--accent-champagne);
+    }
+
+    .inquiry-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .trust-indicators {
+        align-items: center;
+    }
+
+    .trust-item {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .related-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .related-img-wrapper {
+        aspect-ratio: 16/9;
+    }
+
+    /* Landscape on mobile */
+    .related-header h2 {
+        font-size: 2.2rem;
+    }
+
+    .inquiry-actions a {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        height: 46px;
+        text-transform: uppercase;
+        letter-spacing: 2.5px;
+        font-size:0.75rem;
+        font-family: var(--font-body);
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.4s ease;
+        padding: 12px 25px;
+    }
+}

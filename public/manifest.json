@@ -1,0 +1,17 @@
+{
+  "short_name": "Anjaan Vivek",
+  "name": "Anjaan Vivek | Contemporary Art",
+  "description": "Original paintings and pictorial biographies by contemporary Indian artist Anjaan Vivek.",
+  "icons": [
+    {
+      "src": "https://res.cloudinary.com/wbwvb4sk/image/upload/v1791916286/ChatGPT_Image_Oct_14_2026_12_00_57_AM.png",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ],
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#111111"
+}

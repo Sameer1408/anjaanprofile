@@ -1,0 +1,343 @@
+/* ==========================================
+   THEME VARIABLES (Museum Dark)
+   ========================================== */
+:root {
+    --footer-bg: #121212;        /* Rich Charcoal - Softer than black */
+    --footer-text: #b0b0b0;      /* Soft Grey for readability */
+    --footer-heading: #ffffff;   /* Crisp White for headers */
+    --footer-border: #2a2a2a;    /* Subtle dark borders */
+    --accent: #bbff00;           /* Brand Green/Gold */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+/* MAIN WRAPPER - 100% WIDTH */
+.footer-wrapper {
+    width: 100%;
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    padding: 80px 0 0 0;
+    font-family: var(--font-body);
+    position: relative;
+    overflow: hidden;
+    /* CREATIVE TOUCH: Top Gradient Border */
+    border-top: 4px solid var(--accent); 
+}
+
+/* ==========================================
+   1. NEWSLETTER SECTION (The Hook)
+   ========================================== */
+.footer-top {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 70px;
+    padding: 0 20px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.newsletter-content {
+    text-align: center;
+    width: 100%;
+    max-width: 650px;
+}
+
+.newsletter-content h3 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--footer-heading);
+    margin-bottom: 10px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.newsletter-content p {
+    font-weight: 300;
+    margin-bottom: 35px;
+    color: #888;
+    font-size: 1rem;
+}
+
+/* Minimalist Input Field */
+.newsletter-form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #444;
+    padding-bottom: 15px;
+    transition: border-color 0.4s ease;
+}
+
+.newsletter-form:focus-within {
+    border-bottom: 1px solid var(--accent);
+}
+
+.newsletter-form input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 300;
+    outline: none;
+    padding: 5px 0;
+}
+
+.newsletter-form input::placeholder {
+    color: #555;
+    font-style: italic;
+}
+
+.btn-arrow {
+    background: transparent;
+    border: none;
+    color: var(--accent);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.4s ease, color 0.3s;
+}
+
+.btn-arrow:hover {
+    transform: translateX(8px);
+    color: #fff;
+}
+
+/* ==========================================
+   2. GRID LAYOUT
+   ========================================== */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 60px;
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    padding-bottom: 60px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Brand Column */
+.footer-logo {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    color: var(--footer-heading);
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+}
+
+.brand-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    max-width: 300px;
+    opacity: 0.8;
+}
+
+/* Social Icons - Creative Hover */
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons a {
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.social-icons a:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+    transform: translateY(-3px);
+}
+
+/* Column Headers */
+.col-header h4 {
+    color: var(--footer-heading);
+    font-size: 1rem;
+    margin-bottom: 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.9;
+}
+
+/* Links List */
+.footer-links-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links-list li {
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    left: 0;
+}
+
+.footer-links-list li:hover {
+    color: var(--accent);
+    left: 8px; /* Slide effect */
+}
+
+.contact-highlight {
+    color: #fff;
+    font-weight: 500;
+    margin-top: 25px;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   3. CREATIVE WATERMARK (The "Art" Feel)
+   ========================================== */
+.footer-watermark {
+    width: 100%;
+    text-align: center;
+    margin-top: 20px;
+    user-select: none;
+    line-height: 0.7;
+    position: relative;
+    z-index: 1;
+    opacity: 0.3; /* Subtle fade */
+}
+
+.footer-watermark h1 {
+    font-size: 14vw; /* Massive responsive text */
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 900;
+    color: var(--accent);
+    /* -webkit-text-stroke: 2px #333;  */
+    transition: 0.5s ease;
+}
+
+.footer-wrapper:hover .footer-watermark h1 {
+    -webkit-text-stroke: 2px var(--accent); /* Glows on footer hover */
+    /* opacity: 0.5; */
+}
+
+/* ==========================================
+   4. BOTTOM BAR
+   ========================================== */
+.footer-bottom {
+    border-top: 1px solid var(--footer-border);
+    background-color: #0a0a0a; /* Slightly darker than main bg */
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #666;
+    position: relative;
+    z-index: 3;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE STYLES
+   ========================================== */
+.mobile-only { display: none; }
+
+@media (max-width: 768px) {
+    .footer-wrapper {
+        padding-top: 60px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        width: 90%;
+        gap: 0;
+        padding-bottom: 20px;
+    }
+
+    /* Accordion Logic */
+    .footer-col {
+        border-bottom: 1px solid var(--footer-border);
+        padding: 20px 0;
+    }
+    
+    /* Brand Column Centered */
+    .brand-col {
+        text-align: center;
+        align-items: center;
+        border-bottom: none;
+        padding-bottom: 40px;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+
+    /* Accordion Header */
+    .col-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        padding: 10px 0;
+    }
+
+    .col-header h4 {
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    .mobile-only {
+        display: block;
+        transition: transform 0.3s ease;
+        color: #777;
+    }
+    
+    .mobile-only.rotate {
+        transform: rotate(180deg);
+        color: var(--accent);
+    }
+
+    /* List Animation */
+    .footer-links-list {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease, opacity 0.4s ease;
+        opacity: 0;
+    }
+
+    .footer-links-list.open {
+        max-height: 300px; 
+        opacity: 1;
+        margin-top: 15px;
+        padding-bottom: 10px;
+    }
+
+    .footer-watermark h1 {
+        font-size: 18vw; 
+        -webkit-text-stroke: 1px #333;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+        padding-bottom: 40px; /* Space for mobile nav bars */
+    }
+}

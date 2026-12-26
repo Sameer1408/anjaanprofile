@@ -1,0 +1,281 @@
+/* Wishlist.css
+   Matches your AllPaintings look & feel
+*/
+
+.top_banner.small_top {
+  height: 28vh;
+  width: 100%;
+  background-image: url("https://res.cloudinary.com/digze3wuc/image/upload/v1763391160/Untitled_design_5_jc9ytc.png");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  color: white;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+}
+
+.top_banner .top_banner_inner {
+  padding: 40px;
+}
+
+.top_banner.small_top h1 {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  margin: 0 0 6px 0;
+}
+
+.top_banner.small_top p {
+  margin: 0;
+  font-size: 1rem;
+  color: #eee;
+}
+
+.wishlist_container {
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+  background-color: #88b01907;
+  min-height: 60vh;
+}
+
+.wishlist_container h4 {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* Grid */
+.wishlist_grid {
+   display: flex;
+    gap: 30px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+    /* border: 1px solid; */
+    justify-content: left;
+    margin: auto;
+    /* border: 1px solid; */
+    width: 90%;
+}
+
+/* Card (copy of your card style, tweaked) */
+/* .painting_card {
+  background: linear-gradient(145deg, #ffffff, #f6f6f6);
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+  overflow: hidden;
+  transition: all 0.32s ease;
+  cursor: pointer;
+  width: 31%;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.painting_card:hover {
+  box-shadow: 0 14px 40px rgba(0,0,0,0.22);
+  transform: translateY(-6px);
+} */
+
+/* .painting_image {
+  width: 100%;
+  height: 28vw;
+  max-height: 360px;
+  background-color: #fafafa;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border-radius: 12px;
+  transition: filter 0.35s ease, transform 0.35s ease;
+} */
+
+/* slightly darken on hover */
+/* .painting_card:hover .painting_image {
+  filter: brightness(0.85);
+} */
+
+/* heart button top-right */
+.add_to_wishList_div {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  padding: 6px;
+  height: 40px;
+  width: 40px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0,0,0,0.36);
+  color: white;
+  transition: background-color 0.2s ease;
+  z-index: 4;
+}
+
+/* heart icon */
+.heart_icon {
+  font-size: 18px;
+  color: white;
+}
+
+/* filled heart when hovered */
+.heart_icon.filled,
+.add_to_wishList_div:hover .heart_icon {
+  color: #ff4d6d;
+}
+
+/* small spinner inside heart when removing */
+.small-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top: 2px solid #fff;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+/* Info row */
+.painting_info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 95%;
+  margin: 12px auto 6px;
+  padding: 0 6px;
+}
+
+.painting-info-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.painting_title {
+  font-size: 1.1rem;
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  color: #222;
+}
+
+.painting_size {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #88b019;
+  font-weight: 600;
+}
+
+/* arrow */
+.arrow-piainting-info {
+  height: 44px;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background-color: #00000012;
+  transition: transform 0.28s ease, background-color 0.28s ease;
+}
+.arrow-piainting-info i {
+  transform: rotate(-45deg);
+  font-size: 1.1rem;
+  color: #222;
+}
+
+/* hover arrow effect */
+.painting_card:hover .arrow-piainting-info {
+  background-color: #88b019;
+}
+.painting_card:hover .arrow-piainting-info i {
+  transform: rotate(0deg);
+  color: white;
+}
+
+/* no image fallback */
+.no_image {
+  width: 100%;
+  height: 26vw;
+  max-height: 340px;
+  background: #e6e6e6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+  border-radius: 12px;
+  font-family: "Poppins", sans-serif;
+}
+
+/* loader styles (reuse) */
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 40vh;
+  width: 100%;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid rgba(0,0,0,0.12);
+  border-top: 5px solid #000;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* empty state */
+.empty_state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 60px 0;
+  width: 100%;
+}
+.empty_state p {
+  font-size: 1.1rem;
+  color: #333;
+}
+.btn-cta {
+  background: #88b019;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* responsiveness */
+@media (max-width: 1024px) {
+  .painting_card {
+    width: 48%;
+  }
+  .painting_image {
+    height: 48vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .painting_card {
+    width: 90%;
+    margin: 0 auto;
+  }
+  .painting_image {
+    height: 70vw;
+  }
+  .top_banner.small_top {
+    height: 20vh;
+  }
+}

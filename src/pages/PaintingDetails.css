@@ -1,0 +1,883 @@
+.top_banner {
+    background-size: cover;
+    padding-left: 40px;
+}
+
+.painting_container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    margin-top: 5vh;
+    margin-bottom: 15vh;
+    /* border: 1px solid; */
+}
+
+.big_image {
+    width: 50%;
+    position: sticky;
+    top: 0;
+    height: fit-content;
+    padding-top: 25px;
+    padding-left: 20px;
+}
+
+/* ✅ UPDATED: Smooth transition for returning to normal state */
+.painting_img {
+    width: 100%;
+    height: 70vh;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    /* Only transition background-size so position updates are instant */
+    transition: background-size 0.2s ease-out; 
+}
+
+.details {
+    width: 50%;
+    padding-left: 20px;
+    padding-top: 20px;
+}
+
+.details h4 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    text-transform: uppercase;
+
+}
+
+.story {
+    font-family: "Lora", serif;
+    font-size: 1vw;
+    line-height: 1.8;
+    font-weight: 100;
+    margin-top: 20px;
+    color: rgba(0, 0, 0, 0.696);
+}
+
+.story span {
+    text-decoration: underline;
+    color: black;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.contact_offer_btn_container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.detail_contact_btn {
+    width: 200px;
+}
+
+.detail_offer_btn {
+    width: 200px;
+    background-color: #88b019;
+    border-color: #88b019;
+}
+
+.detail_offer_btn:hover {
+    background-color: #fff;
+    border-color: #88b019;
+    color: #88b019;
+}
+
+.dropDown {
+    width: 100%;
+    border: 1px solid rgba(128, 128, 128, 0.324);
+    margin-top: 10px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.dropDown:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.dropDownHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 40px;
+    cursor: pointer;
+}
+
+.dropDownHeader h5 {
+    font-family: "Lora", serif;
+    font-size: 1.3vw;
+    font-weight: 100;
+    margin: 0;
+}
+
+/* 🔽 Smooth dropdown transition */
+.dropDownContent {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.4s ease, padding 0.3s ease;
+    padding-left: 5px;
+}
+
+.dropDownContent.open {
+    max-height: 250px;
+    opacity: 1;
+    padding-top: 10px;
+}
+
+/* Paragraph style */
+.dropDownContent p {
+    font-family: "Lora", serif;
+    color: rgba(0, 0, 0, 0.7);
+    font-size: 1.1vw;
+    font-weight: 100;
+    line-height: 1.6;
+}
+
+.dropDownContent p span {
+    font-weight: 800;
+    width: 5vw;
+    display: inline-block;
+}
+
+
+.dropDownContent1 {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.4s ease, padding 0.3s ease;
+    padding-left: 5px;
+}
+
+.dropDownContent1.open {
+    max-height: 250px;
+    /* adjust for your content */
+    opacity: 1;
+}
+
+/* Paragraph style */
+.dropDownContent1 p {
+    font-family: "Lora", serif;
+    font-size: 1vw;
+    line-height: 1.8;
+    font-weight: 100;
+    color: rgba(0, 0, 0, 0.696);
+}
+
+.dropDownContent1 p span {
+    font-weight: 800;
+}
+
+.painting_options {
+    height: 70px;
+    margin: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.painting_option1 {
+    height: 100%;
+    width: 70px;
+    background-position: center;
+    background-size: cover;
+    border: 2px solid;
+    box-shadow: 2px 2px 20px 10px rgba(0, 0, 0, 0.178);
+}
+
+.painting_option1:hover {
+    cursor: pointer;
+    box-shadow: 2px 2px 20px 10px rgba(0, 0, 0, 0);
+}
+
+.related {
+    width: 100%;
+    height: auto;
+    /* border: 1px solid; */
+    margin-top: 10px;
+    padding: 40px;
+    background-color: #ccc7ae;
+}
+
+.related h4 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    text-transform: uppercase;
+
+}
+
+.painting_card_ {
+    background: #fff;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    height: auto;
+}
+
+.painting_image_ {
+    width: 350px;
+    height: 350px;
+    background: #f5f5f5;
+    background-position: top;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transition: transform 0.2s ease, background-image 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.painting_card_ p {
+    text-align: center;
+    line-height: 2;
+    font-family: "Abril Fatface", serif;
+    font-weight: 300;
+}
+
+.painting_card_:hover {
+    text-decoration: underline;
+}
+/* 
+
+.offer_model {
+    height: 90vh;
+    overflow: auto;
+}
+
+.offer_scroll {
+    max-height: 70vh;
+
+    overflow-y: auto;
+   
+    scrollbar-width: thin;
+
+    scrollbar-color: #888 transparent;
+ 
+}
+
+
+.offer_scroll::-webkit-scrollbar {
+    width: 6px;
+    
+}
+
+.offer_scroll::-webkit-scrollbar-thumb {
+    background-color: #888;
+    
+    border-radius: 3px;
+}
+
+.offer_scroll::-webkit-scrollbar-track {
+    background-color: transparent;
+    
+}
+
+
+.offer_header {
+    border-bottom: 1px solid rgba(128, 128, 128, 0.306);
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0px;
+    z-index: 100;
+    background-color: white;
+    box-shadow: 1px 2px 2px 1px rgba(0, 0, 0, 0.178);
+}
+
+.offer_header h4 {
+    font-family: "Abril Fatface", serif;
+    font-weight: 100;
+}
+
+.offer_header h4 span {
+    font-family: "The Nautigal", cursive;
+    font-weight: 800;
+}
+
+.offer_model_painting {
+    width: 90%;
+    height: 30%;
+    background-color: #0000000e;
+    margin: auto;
+    margin-top: 10px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.offer_painting_image {
+    width: 120px;
+    height: 120px;
+    background-position: center;
+    background-size: contain;
+    border-radius: 8px;
+    background-repeat: no-repeat;
+}
+
+.offer_painting_details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: left;
+    height: 100%;
+    padding-top: 10px;
+}
+
+.offer_paiting_title {
+    font-family: "Lora", serif;
+    font-size: 1.5vw;
+    line-height: 0.5;
+    font-weight: 500;
+}
+
+.offer_paiting_other_detail {
+    line-height: 0.1;
+    font-size: 1.1vw;
+    color: rgb(82, 82, 82);
+}
+
+.offer_step {
+    font-family: "Lora", serif;
+    font-size: 1.5vw;
+    line-height: 0.5;
+    font-weight: 500;
+    line-height: 2;
+}
+
+.make_offer {
+    width: 90%;
+    margin: auto;
+    margin-top: 20px;
+}
+
+.offer_cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.offer_card {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 12px;
+    transition: all 0.3s ease;
+}
+
+.offer_card:hover {
+    border-color: #8b0000;
+    background-color: rgba(139, 0, 0, 0.05);
+}
+
+.offer_text {
+    font-size: 13px;
+    color: #555;
+    margin-top: 6px;
+}
+
+.custom_input {
+    margin-top: 8px;
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.contact_input {
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.submit_offer_btn {
+    background: #000000;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submit_offer_btn:hover {
+    background: #333;
+} */
+
+/* Overlay */
+.offer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal */
+.offer-modal {
+  width: 500px;
+  max-height: 90vh;
+  background: #fff;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header */
+.offer-header {
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.offer-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+/* Body */
+.offer-body {
+  padding: 15px;
+  overflow-y: auto;
+}
+
+/* Painting Preview */
+.offer-model-painting {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.offer-painting-image {
+  width: 100px;
+  height: 100px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.offer-painting-details p {
+  margin: 2px 0;
+}
+
+.offer-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.offer-price {
+  font-weight: 600;
+}
+
+/* Cards */
+.offer-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.offer-card {
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.offer-card.selected {
+  border-color: #88b019;
+  background: rgba(136, 176, 25, 0.08);
+}
+
+.custom_input {
+    margin-top: 8px;
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+/* Message */
+.offer-message {
+  width: 100%;
+  padding: 8px;
+  margin-top: 10px;
+}
+
+/* Submit */
+.submit-offer-btn {
+  margin-top: 15px;
+  width: 100%;
+  background: #000;
+  color: #fff;
+  padding: 12px;
+  border: none;
+  cursor: pointer;
+}
+
+/* 🔥 MOBILE FIX */
+@media (max-width: 768px) {
+  .offer-modal {
+    width: 90%;
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  .offer-model-painting {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+
+.details-right {
+    padding-top: 10px;
+    color: #222;
+    padding-right: 5%;
+    width: 50%;
+    /* border: 1px solid; */
+
+}
+
+.artist-label {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: #88b019;
+    margin-bottom: 10px;
+    display: block;
+    font-weight: 600;
+}
+
+.art-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    line-height: 1.1;
+    margin-bottom: 0px;
+    color: #111;
+}
+
+.specs-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+.separator {
+    font-size: 1.2rem;
+    color: #ccc;
+}
+
+.art-price {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #000;
+    font-family: 'Playfair Display', serif;
+}
+
+/* Buttons */
+.action-buttons-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.btn-cart {
+    flex: 2;
+    padding: 15px;
+    background-color: #111;
+    color: #fff;
+    border: none;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+.btn-cart:hover {
+    background-color: #88b019;
+    transform: translateY(-2px);
+}
+
+.btn-offer {
+    flex: 1.5;
+    padding: 15px;
+    background-color: transparent;
+    color: #111;
+    border: 1px solid #111;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+.btn-offer:hover {
+    background-color: #f5f5f5;
+}
+
+.btn-wishlist-main {
+    width: 50px;
+    background: transparent;
+    border: 1px solid #ccc;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.3s;
+    color: #ccc;
+    border-radius: 2px;
+}
+
+.btn-wishlist-main:hover {
+    border-color: #000;
+    color: #000;
+}
+
+.btn-wishlist-main.active {
+    color: red;
+    border-color: red;
+}
+
+/* Story */
+.art-story {
+    margin-bottom: 10px;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+.art-story h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+}
+
+.art-story p {
+    font-family: 'Lora', serif;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #444;
+}
+
+.read-more-link {
+    color: #88b019;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-left: 5px;
+}
+
+
+@media (max-width: 768px) {
+    .top_banner {
+        background-size: cover;
+        padding-left: 0px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 30vh;
+    }
+
+    .painting_container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        position: relative;
+        margin-top: 0vh;
+        margin-bottom: 1vh;
+    }
+
+    .big_image {
+        width: 90%;
+        position: relative;
+        padding-left: 0px;
+        margin: auto;
+    }
+
+    .details {
+        width: 100%;
+        padding-left: 00px;
+        padding-top: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .details h4 {
+        font-size: 2rem;
+    }
+
+    .story {
+        font-family: "Lora", serif;
+        font-size: 1rem;
+        line-height: 1.8;
+        font-weight: 100;
+        margin-top: 20px;
+        color: rgba(0, 0, 0, 0.696);
+        text-align: center;
+        width: 90%;
+    }
+
+    .story span {
+        text-decoration: underline;
+        color: black;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    .dropDown {
+        width: 90%;
+    }
+
+    .dropDownHeader h5 {
+        font-family: "Lora", serif;
+        font-size: 1.2rem;
+    }
+
+    .dropDownContent p {
+        font-size: 1rem;
+        line-height: 1.6;
+        font-weight: 800;
+    }
+
+    .dropDownContent p span {
+        font-weight: 100;
+        width: 4rem;
+        display: inline-block;
+    }
+
+    .dropDownContent1.open {
+        max-height: 50vh;
+        opacity: 1;
+    }
+
+    .dropDownContent1 p {
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+  .details-right {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+         
+        /* ✅ FIX: Force width to 100% on mobile */
+        width: 100%; 
+        padding-right: 0; /* Remove desktop padding */
+    }
+     
+    .specs-row {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 500;
+        width: 90%;
+        margin-top: 20px;
+        justify-content: center;
+    }
+
+    .art-story p {
+        font-family: 'Lora', serif;
+        font-size: 1.05rem;
+        line-height: 1.8;
+        color: #444;
+        width: 90%;
+        margin: auto;
+    }
+
+    .accordion-section {
+        margin-top: 0px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 40px;
+        margin: auto;
+    }
+
+    .accordion-section {
+        margin-top: 0px;
+        border-bottom: 1px solid #230000;
+        padding-bottom: 40px;
+    }
+
+}
+
+/* Premium CTA Button styling override */
+.btn-premium-acquire {
+    background: #88b019;
+    color: #ffffff;
+    border: none;
+    padding: 16px 40px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 14px rgba(136, 176, 25, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-premium-acquire:hover {
+    background: #769913;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(136, 176, 25, 0.35);
+}
+
+.premium-price-status {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #2c2a29;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin: 25px 0;
+    font-style: italic;
+}
+
+.luxury-more {
+    color: #88b019 !important;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rotate-180 {
+    transform: rotate(180deg);
+}
+
+.transition-transform {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}

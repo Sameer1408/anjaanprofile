@@ -1,0 +1,413 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap');
+
+.vip-dossier-page {
+    background-color: #050505; 
+    min-height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+    color: #f2f2f2;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Minimalist Fixed Header */
+.vip-dossier-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 25px;
+    background: rgba(5, 5, 5, 0.85);
+    backdrop-filter: blur(15px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.vip-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.vip-status {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #c4a36e;
+    font-weight: 500;
+}
+
+/* Main Content Padding & Centering */
+.vip-dossier-content {
+    padding: 100px 25px 0px 25px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Image Verification with Crossfade Hover */
+.vip-art-verification {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: #0a0a0a;
+    padding: 10px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    margin-bottom: 30px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
+.vip-base-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+    transition: opacity 0.6s ease;
+}
+
+.vip-hover-img {
+    position: absolute;
+    top: 10px; left: 10px; right: 10px; bottom: 10px;
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+    object-fit: contain;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.vip-art-verification:hover .vip-base-img,
+.vip-art-verification:active .vip-base-img { opacity: 0; }
+
+.vip-art-verification:hover .vip-hover-img,
+.vip-art-verification:active .vip-hover-img { opacity: 1; }
+
+/* Museum Typography */
+.vip-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 0 0 10px 0;
+    color: #ffffff;
+}
+
+.vip-artist {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #888;
+    margin-bottom: 30px;
+}
+
+.vip-specs {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 20px 0;
+    margin-bottom: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #999;
+}
+
+.vip-spec-dot { color: #c4a36e; }
+
+/* Audio Guide Player */
+.vip-audio-guide {
+    background: #0f0f0f;
+    border: 1px solid rgba(255,255,255,0.03);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 50px;
+}
+
+.vip-audio-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.4);
+}
+
+.vip-audio-controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.vip-btn-audio {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #bbb;
+    padding: 10px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.vip-btn-audio:hover { color: #fff; border-color: rgba(255,255,255,0.3); }
+.vip-btn-audio.active { border-color: #c4a36e; color: #c4a36e; }
+
+/* ==============================================
+   CURATORIAL TEXT - EXTREME TIGHTENING & CENTERING
+   ============================================== */
+.vip-story, .vip-story div {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #aaaaaa;
+    font-weight: 300;
+    margin-bottom: 40px;
+    text-align: center !important; /* Force center alignment strictly */
+}
+
+/* Eliminate excessive HTML breaks */
+.vip-story br { 
+    display: none !important; 
+}
+
+.vip-story p { 
+    margin: 0 0 10px 0 !important; /* Radically reduced paragraph gaps */
+    text-align: center !important;
+}
+
+.vip-story h1, .vip-story h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    margin: 15px 0 5px 0 !important; /* Pulled text tight against headings */
+    line-height: 1.2;
+    color: #ffffff;
+    text-align: center !important;
+}
+
+.vip-story h1 { 
+    font-size: 1.6rem; 
+    color: #c4a36e; 
+}
+
+.vip-story hr { 
+    border: 0; 
+    border-top: 1px solid rgba(255,255,255,0.08); 
+    margin: 12px auto !important; /* Tightened gap around the divider line */
+    width: 60%; /* Shortened line for a more premium centered look */
+}
+
+.vip-story b, .vip-story strong { 
+    color: #dddddd; 
+    font-weight: 400; 
+}
+
+.vip-read-more {
+    color: #c4a36e;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.8rem;
+    display: inline-block;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: color 0.3s ease;
+}
+
+.vip-read-more:hover {
+    color: #d4b581;
+}
+
+/* Discreet Private Inquiry */
+.vip-inquiry-section {
+    text-align: center;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.vip-inquiry-section p {
+    font-size: 0.8rem;
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.vip-inquiry-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.vip-btn-concierge {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 380px;
+    text-align: center; 
+    background: #c4a36e;
+    color: #050505;
+    text-decoration: none;
+    padding: 16px 20px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 500;
+    transition: all 0.4s ease;
+    border: 1px solid #c4a36e;
+    cursor: pointer;
+}
+
+.vip-btn-concierge:hover {
+    background: #d4b581;
+    border-color: #d4b581;
+}
+
+.vip-btn-whatsapp {
+    background: transparent;
+    color: #c4a36e;
+    border-color: rgba(196, 163, 110, 0.3);
+}
+
+.vip-btn-whatsapp:hover {
+    background: rgba(196, 163, 110, 0.05);
+    color: #d4b581;
+    border-color: #d4b581;
+}
+
+/* --- THE INQUIRY FORM MODAL --- */
+.vip-form-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.vip-form-box {
+    background: #0a0a0a;
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+    text-align: center;
+}
+
+.vip-form-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #777;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.vip-form-close:hover { color: #fff; }
+
+.vip-form-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: #fff;
+    margin: 0 0 5px 0;
+}
+
+.vip-form-box p {
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.vip-input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.vip-input-group input, 
+.vip-input-group textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    padding: 10px 0;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.vip-input-group textarea {
+    resize: none;
+    height: 60px;
+}
+
+.vip-input-group input:focus, 
+.vip-input-group textarea:focus {
+    border-bottom-color: #c4a36e;
+}
+
+.vip-input-group input::placeholder, 
+.vip-input-group textarea::placeholder {
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.7rem;
+}
+
+.vip-submit-btn {
+    width: 100%;
+    background: #c4a36e;
+    color: #050505;
+    border: none;
+    padding: 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 500;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.vip-submit-btn:hover { background: #d4b581; }
+
+/* Minimalist Footer */
+.vip-mini-footer {
+    text-align: center;
+    padding: 30px 20px 40px 20px;
+    border-top: 1px solid rgba(255,255,255,0.03);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #555;
+}
